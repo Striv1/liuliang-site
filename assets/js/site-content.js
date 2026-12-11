@@ -104,7 +104,7 @@ window.SITE = {
   email: "decisicon@gmail.com",
   // 发邮件弹窗的发送服务：先走自己服务器的国内直发通道（api/mail，163 SMTP），不通再走 Web3Forms（免费，每月 250 封，access key 可以公开）
   contact: { direct: "api/mail", endpoint: "https://api.web3forms.com/submit", key: "d1765d3b-e333-4379-ad4a-19e085a637b0" },
-  github: { handle: "Striv1", name: "LIANG", url: "https://github.com/Striv1", avatar: "assets/images/brand/avatar-github.webp" },
+  github: { handle: "Striv1", name: "Liu Liang", url: "https://github.com/Striv1", avatar: "assets/images/brand/avatar-github.webp" },
   // 微信：首页社交按钮第三个位置（GitHub、X、微信、邮件）。二维码图片换了就改这里
   wechat: { name: "六两", qr: "assets/images/brand/wechat-qr.webp" },
   // X：verified 为 true 时，悬停卡片的名字后面显示蓝 V。关注数不会自动更新，想更新或隐藏就改这里（删掉 following 和 followers 就不显示）
