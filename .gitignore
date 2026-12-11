@@ -1,0 +1,12 @@
+.DS_Store
+.claude/
+__pycache__/
+*.bak*
+archive/
+# 视频体积大（数百 MB），只在本机和服务器上
+assets/videos/
+# 公众平台域名校验文件
+a017f21026126d3306b4efaa1201b840.txt
+# 服务器地址、只和本机相关的运维脚本与笔记
+.deploy-host
+deploy/server/

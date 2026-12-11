@@ -1,0 +1,3 @@
+# Include only in the HTTPS server for cases.mamashop.cn.
+location = /liuliang { return 301 https://liuliang.xin/$is_args$args; }
+location ~ ^/liuliang(/.*)$ { return 308 https://liuliang.xin$1$is_args$args; }

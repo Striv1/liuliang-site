@@ -1,0 +1,2 @@
+# 每 10 分钟更新一次 https://liuliang.xin/stats/
+*/10 * * * * root /usr/local/bin/liuliang-stats.sh >>/var/log/liuliang-stats.log 2>&1

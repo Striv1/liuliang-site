@@ -1,0 +1,37 @@
+    # 刘梁个人站：静态文件，预压缩 gzip，带版本号的资源长缓存
+    location = /liuliang { return 301 /liuliang/; }
+    # 国内直发通道：转给本机的 163 邮件转发服务
+    location = /liuliang/api/mail {
+        limit_req zone=liuliang_mail burst=3 nodelay;
+        limit_req_status 429;
+        limit_except POST { deny all; }
+        client_max_body_size 20k;
+        proxy_pass http://127.0.0.1:8787;
+        proxy_read_timeout 30s;
+        access_log /www/wwwlogs/liuliang-mail.log;
+    }
+    # 邮件发送结果日志：只有结果代码，没有内容
+    location = /liuliang/mail-log {
+        access_log /www/wwwlogs/liuliang-mail.log;
+        return 204;
+    }
+    location /liuliang/ {
+        alias /www/wwwroot/liuliang-site/current/;
+        index index.html;
+        gzip_static on;
+        add_header Cache-Control "no-cache" always;
+        add_header X-Content-Type-Options nosniff always;
+        location ~* \.(?:js|css)$ {
+            gzip_static on;
+            add_header Cache-Control "public, max-age=31536000, immutable" always;
+            add_header X-Content-Type-Options nosniff always;
+        }
+        location ~* \.(?:woff2)$ {
+            add_header Cache-Control "public, max-age=31536000, immutable" always;
+            add_header Access-Control-Allow-Origin "*" always;
+        }
+        location ~* \.(?:webp|jpg|png|svg)$ {
+            gzip_static on;
+            add_header Cache-Control "public, max-age=604800" always;
+        }
+    }

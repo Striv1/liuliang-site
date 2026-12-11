@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Same 100 résumés. Why did AI return two different shortlists? · Liu Liang</title>
+  <meta name="description" content="Find a technical lead who personally used Python and spent at least six months on a healthcare project. I give AHS and Feishu the same 100 synthetic résumés and the same questions, then compare how they build their shortlists.">
+  <meta property="og:type" content="video.other">
+  <meta property="og:site_name" content="Liu Liang">
+  <meta property="og:title" content="Same 100 résumés. Why did AI return two different shortlists?">
+  <meta property="og:description" content="The same synthetic résumés and the same question, given to AHS and Feishu. How each system builds its shortlist, and why they differ. See the result in 90 seconds, or watch the full 10-minute demo.">
+  <meta property="og:url" content="https://liuliang.xin/ahs-demo-en.html">
+  <meta property="og:image" content="https://liuliang.xin/assets/images/brand/og-demo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liuliang.xin/assets/images/brand/og-demo.jpg">
+  <meta name="twitter:site" content="@decisicon">
+  <link rel="canonical" href="https://liuliang.xin/ahs-demo-en.html">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
+  <link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/ahs-demo.html">
+  <link rel="alternate" hreflang="en" href="https://liuliang.xin/ahs-demo-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://liuliang.xin/ahs-demo.html">
+  <script src="assets/js/theme-init.js?v=20261115-polish1"></script>
+  <link rel="stylesheet" href="assets/css/main.css?v=20261211-card2">
+</head>
+<body class="demo-page">
+  <main class="demo">
+    <header>
+      <a class="demo__back" href="en.html#media">← Back to demos &amp; events</a>
+      <p class="demo__eyebrow">AHS × Feishu · Highlights 1:26 · Full demo 10:17 · Chinese</p>
+      <h1 class="demo__title">Same 100 résumés. Why did AI return two different shortlists?</h1>
+      <p class="demo__intro">100 AI-generated synthetic résumés, one question: who personally used Python and led tech on a healthcare project for at least six months?</p>
+    </header>
+    <video class="demo__player" width="2400" height="1508" controls preload="none"
+      aria-label="Highlights: AHS and Feishu résumé screening comparison, 1 min 26 s" poster="assets/images/projects/screenshots/ahs-highlight-poster.webp">
+      <source src="assets/videos/ahs-highlight-hls-20261210/master.m3u8" type="application/vnd.apple.mpegurl">
+      <source src="assets/videos/ahs-highlight-20261210.mp4" type="video/mp4">
+      <a href="assets/videos/ahs-highlight-20261210.mp4">Open the MP4 video</a>
+    </video>
+    <section class="demo__note">
+      <p class="demo__result"><strong>Result</strong>　Checked against the answer key, ontology Q&amp;A matched on all 7 questions; the Feishu Agent missed the first 3 (question 1 should return 18 people; it returned 40). Time on question 1: Feishu Agent 14 min 15 s, ontology Q&amp;A 22 s.</p>
+      <dl class="demo__compare">
+        <div><dt>Document RAG</dt><dd>Retrieves similar passages; the model composes an answer</dd></div>
+        <div><dt>Ontology Q&amp;A</dt><dd>Maps people, projects, and roles, then checks each condition</dd></div>
+      </dl>
+      <p class="demo__fine">Comparing two specific implementations from this proof of concept. Both used the same model (DeepSeek-V4-Flash).</p>
+    </section>
+    <section class="demo__full" aria-labelledby="full-title">
+      <h2 id="full-title">Full demo · 10:17</h2>
+      <p>The whole session, including how the 7 questions were designed and the check against the answer key.</p>
+      <video class="demo__player" width="2400" height="1508" controls preload="none"
+        aria-label="Full demo: AHS and Feishu résumé screening comparison, 10 min 17 s" poster="assets/images/projects/screenshots/ahs-feishu-demo.webp">
+        <source src="assets/videos/ahs-hls-20261113/master.m3u8" type="application/vnd.apple.mpegurl">
+        <source src="assets/videos/ahs-feishu-demo-compatible.mp4" type="video/mp4">
+        <a href="assets/videos/ahs-feishu-demo-compatible.mp4">Open the MP4 video</a>
+      </video>
+    </section>
+    <footer class="site-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026014643号-2</a></footer>
+  </main>
+  <script src="assets/js/demo-player.js?v=20261210-tech2"></script>
+</body>
+</html>

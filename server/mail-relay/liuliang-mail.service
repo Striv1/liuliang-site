@@ -1,0 +1,18 @@
+[Unit]
+Description=liuliang site mail relay (163 SMTP)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/liuliang-mail/mail-relay.py
+Restart=always
+RestartSec=3
+DynamicUser=yes
+# 配置文件只有 root 能读，systemd 以 root 身份读进来再交给服务
+LoadCredential=env:/etc/liuliang-mail.env
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
