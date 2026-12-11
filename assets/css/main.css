@@ -1163,6 +1163,21 @@ html[data-lang="zh"] .thought__text {
   .mark { width: 48px; margin-top: 6px; }
 }
 
+/* 英文履历比中文长不少：手机上直接用紧凑的行距，尽量一屏放下 */
+@media (max-width: 768px) {
+  html[data-lang="en"] .cv { max-height: calc(100svh - 16px); padding: 14px 18px 16px; }
+  html[data-lang="en"] .cv__head { height: 28px; }
+  html[data-lang="en"] .cv__role { margin-top: 6px; line-height: 22px; }
+  html[data-lang="en"] .cv__summary { font-size: 12.5px; line-height: 19px; }
+  html[data-lang="en"] .cv__jobs { margin-top: 10px; }
+  html[data-lang="en"] .cv__jobs li { padding: 6px 0; }
+  html[data-lang="en"] .cv__note { font-size: 12.5px; line-height: 1.5; }
+  html[data-lang="en"] .cv__as { font-size: 11.5px; }
+  html[data-lang="en"] .cv__facts { padding-top: 8px; }
+  html[data-lang="en"] .cv__facts dt, html[data-lang="en"] .cv__facts dd { font-size: 12.5px; line-height: 19px; }
+  html[data-lang="en"] .cv__more { margin-top: 10px; }
+}
+
 /* 特别矮的手机屏（如 iPhone SE 在微信里打开）：履历再收紧一档，仍然一屏放下 */
 @media (max-width: 768px) and (max-height: 640px) {
   .cv { max-height: calc(100svh - 16px); padding: 12px 18px 14px; }
