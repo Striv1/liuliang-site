@@ -84,7 +84,9 @@ zsh scripts/deploy.sh
 供搜索引擎、链接预览和不跑脚本的环境读取；浏览器里 app.js 渲染后整体替换，源文件里的 HTML 保持不变。
 
 访问统计：Nginx 把本站请求单独记一份日志，`deploy/stats/liuliang-stats.sh` 每 10 分钟更新一次，放在需要密码的 `/stats/` 下：
-首页是 `liuliang-stats-zh.py` 生成的中文摘要（只算加载过页面资源的真人访客），`detail.html` 是 GoAccess 英文详细报表。IP 匿名化、不计爬虫、保留 90 天，前端没有任何统计脚本。
+首页是 `liuliang-stats-zh.py` 生成的中文统计：访问明细、专属链接（`?from=标记`）、地区与网络、来源、设备、视频完成度。
+只算真人（加载过页面资源、不来自云机房、不是 1 分钟内连翻多页）；IP 只在服务器本机用离线地址库
+[ip2region](https://github.com/lionsoul2014/ip2region)（Apache-2.0 / MIT）转成省市和运营商，统计里不保存 IP。`detail.html` 是 GoAccess 英文详细报表。IP 匿名化、不计爬虫、保留 90 天，前端没有任何统计脚本。
 
 `www.liuliang.xin` 跳转配置在 `deploy/nginx/liuliang.xin-www.conf`，启用步骤写在文件开头（先加 DNS，再扩证书）。
 
