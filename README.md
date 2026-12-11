@@ -83,8 +83,8 @@ zsh scripts/deploy.sh
 部署时 `scripts/prerender.mjs` 会把 `site-content.js` 的内容写进 `index.html` / `en.html` 的 `#root`，
 供搜索引擎、链接预览和不跑脚本的环境读取；浏览器里 app.js 渲染后整体替换，源文件里的 HTML 保持不变。
 
-访问统计：Nginx 把本站请求单独记一份日志，`deploy/stats/liuliang-stats.sh` 每 10 分钟用 GoAccess 生成报告，
-放在需要密码的 `/stats/` 下。IP 匿名化、不计爬虫、保留 90 天，前端没有任何统计脚本。
+访问统计：Nginx 把本站请求单独记一份日志，`deploy/stats/liuliang-stats.sh` 每 10 分钟更新一次，放在需要密码的 `/stats/` 下：
+首页是 `liuliang-stats-zh.py` 生成的中文摘要（只算加载过页面资源的真人访客），`detail.html` 是 GoAccess 英文详细报表。IP 匿名化、不计爬虫、保留 90 天，前端没有任何统计脚本。
 
 `www.liuliang.xin` 跳转配置在 `deploy/nginx/liuliang.xin-www.conf`，启用步骤写在文件开头（先加 DNS，再扩证书）。
 
