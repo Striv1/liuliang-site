@@ -92,6 +92,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* 微信会按「设置 → 通用 → 字体大小」在页面加载完后再放大文字，看起来像字自己变大。
+   这里固定为 100%（!important 才能盖过微信给 body 写的行内样式）；需要放大时仍可以双指缩放 */
+html, body { -webkit-text-size-adjust: 100% !important; text-size-adjust: 100% !important; }
+
 :root {
   --ink: #333;
   --muted: #8a8a8f;

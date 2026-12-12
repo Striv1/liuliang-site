@@ -30,3 +30,16 @@
     if (!manual) apply(system.matches ? "dark" : "light");
   });
 })();
+
+// 微信安卓版会按用户设置的字号放大网页文字（页面打开后才生效，看起来像字自己变大）。
+// 告诉微信按原始大小显示；用户在微信里切换字号时也保持不变。iPhone 微信由 CSS 的 text-size-adjust 处理。
+(() => {
+  const keep = () => {
+    try {
+      window.WeixinJSBridge.invoke("setFontSizeCallback", { fontSize: 0 });
+      window.WeixinJSBridge.on("menu:setfont", () => window.WeixinJSBridge.invoke("setFontSizeCallback", { fontSize: 0 }));
+    } catch {}
+  };
+  if (window.WeixinJSBridge && typeof window.WeixinJSBridge.invoke === "function") keep();
+  else document.addEventListener("WeixinJSBridgeReady", keep, false);
+})();
