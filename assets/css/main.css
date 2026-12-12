@@ -1114,6 +1114,9 @@ html[data-lang="zh"] .thought__text {
   /* text-wrap: wrap：iPhone 的 Safari/微信里 pretty 会把每行缩短 */
   html[data-lang="zh"] .bio { font-size: 0.82rem; line-height: 1.8; text-align: left; text-wrap: wrap; }
   .bio span { display: inline; white-space: normal; } /* 窄屏放不下固定换行，让文字自然流动 */
+  /* 中文：每句另起一行，整块居中、文字左对齐；放不下时只在逗号、空格处换行，不把词拆开，也不会剩一个字单独一行 */
+  html[data-lang="zh"] .bio { width: fit-content; max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
+  html[data-lang="zh"] .bio span { display: block; }
   .foot { padding: 15px 15px 32px; }
   .proof { padding: 6px 12px; font-size: 12px; }
   .project-label { font-size: 9.5px; letter-spacing: -0.01em; } /* 图标只有 40px 宽，四个字的标签缩一号，彼此留出空隙 */
@@ -1196,9 +1199,12 @@ html[data-lang="zh"] .thought__text {
   .cv__more { margin-top: 10px; }
 }
 
-/* 矮的手机屏：底部的 LL 小标会被右下角的设置胶囊挡住，直接不显示 */
+/* 矮的手机屏（如 iPhone SE）：底部的 LL 小标会被右下角的设置胶囊挡住，直接不显示；
+   简介一句一行后多了一两行，封面改成 16:9、行距略收，整张名片仍然一屏放下 */
 @media (max-width: 768px) and (max-height: 700px) {
   .mark { display: none; }
+  .cover { aspect-ratio: 16 / 9; }
+  html[data-lang="zh"] .bio { line-height: 1.7; margin: 12px auto; }
 }
 
 /* 案例视频页 */
