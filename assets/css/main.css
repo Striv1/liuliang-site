@@ -390,7 +390,7 @@ main {
 }
 
 .intro h1 {
-  margin: 14px 0 6px;
+  margin: 14px 0 4px;
   font-size: 2rem;
   font-weight: 300;
   line-height: 1.15;
@@ -413,7 +413,7 @@ html[data-lang="zh"] .intro h1 strong {
 }
 
 .bio {
-  margin: 15px auto;
+  margin: 8px auto 15px; /* 和上面的名字是一组，挨近一点 */
   width: fit-content;
   font-size: 0.85rem;
   opacity: 0.85;
@@ -1115,7 +1115,7 @@ html[data-lang="zh"] .thought__text {
   html[data-lang="zh"] .bio { font-size: 0.82rem; line-height: 1.8; text-align: left; text-wrap: wrap; }
   .bio span { display: inline; white-space: normal; } /* 窄屏放不下固定换行，让文字自然流动 */
   /* 中文：每句另起一行，整块居中、文字左对齐；放不下时只在逗号、空格处换行，不把词拆开，也不会剩一个字单独一行 */
-  html[data-lang="zh"] .bio { width: fit-content; max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
+  html[data-lang="zh"] .bio { width: fit-content; max-width: 100%; margin-top: 6px; word-break: keep-all; overflow-wrap: anywhere; }
   html[data-lang="zh"] .bio span { display: block; }
   .foot { padding: 15px 15px 32px; }
   .proof { padding: 6px 12px; font-size: 12px; }
@@ -1204,7 +1204,7 @@ html[data-lang="zh"] .thought__text {
 @media (max-width: 768px) and (max-height: 700px) {
   .mark { display: none; }
   .cover { aspect-ratio: 16 / 9; }
-  html[data-lang="zh"] .bio { line-height: 1.7; margin: 12px auto; }
+  html[data-lang="zh"] .bio { line-height: 1.7; margin: 4px auto 12px; }
 }
 
 /* 案例视频页 */
