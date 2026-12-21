@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Making video play on tap from a 3 Mbps server · Liu Liang</title>
+  <meta name="description" content="The server has about 3 Mbps of outbound bandwidth; the level the player started with needed 3.5. First reorder the playlist to stop the problem, then hand the video to a CDN.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Liu Liang">
+  <meta property="og:title" content="Making video play on tap from a 3 Mbps server">
+  <meta property="og:description" content="The server has about 3 Mbps of outbound bandwidth; the level the player started with needed 3.5. First reorder the playlist to stop the problem, then hand the video to a CDN.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://liuliang.xin/notes/en/video-first-play.html">
+  <meta property="og:image" content="https://liuliang.xin/assets/images/notes/og-en-video-first-play.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liuliang.xin/assets/images/notes/og-en-video-first-play.jpg">
+  <meta name="twitter:site" content="@decisicon">
+  <link rel="canonical" href="https://liuliang.xin/notes/en/video-first-play.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/video-first-play.html">
+  <link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/video-first-play.html">
+  <link rel="alternate" hreflang="x-default" href="https://liuliang.xin/notes/video-first-play.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <script src="/assets/js/theme-init.js?v=20261217-auto1"></script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261218-all1">
+  <link rel="stylesheet" href="/assets/css/note.css?v=20261218-all1">
+</head>
+<body class="demo-page note-page n-plain">
+  <main class="note">
+    <div class="n-top">
+      <div class="n-brand"><a class="n-back" href="/notes/en/" data-back><i class="back-arrow" aria-hidden="true">←</i>Notes</a><a class="n-brand__home" href="/en.html" data-back aria-label="Back to Liu Liang’s home page"><img src="/assets/images/brand/avatar.webp?v=1" alt="" width="28" height="28"><b>liu liang</b></a></div>
+      <div class="n-tools">
+        <a class="n-lang" href="/notes/video-first-play.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中</a>
+        <button class="n-theme" type="button" aria-label="Switch to dark mode">
+          <svg class="n-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1z"/></svg>
+          <svg class="n-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M4.8 15.2l1.3-1.3M13.9 6.1l1.3-1.3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <header class="n-head">
+      <h1>Making video play on tap from a 3 Mbps server</h1>
+      <p class="n-lead">My personal site has a demo video. On a phone, it would spin for a long time before playing. It came down to two numbers: the server’s outbound bandwidth is about <strong>3 Mbps</strong>, while the quality level the player started with needs <strong>3.5 Mbps</strong> on average.</p>
+    </header>
+
+    <article class="n-body">
+      <h2 id="s01">Measure first, then guess</h2>
+      <p>I measured three things separately: how long the playlist took to download, how fast the first segment of each quality level came down, and the server’s actual outbound bandwidth.</p>
+      <p>The results agreed. Whatever the level, downloads levelled off at around 3 Mbps. That is the cap on the server plan.</p>
+      <p>The video is split into three levels:</p>
+      <ul>
+        <li>960×604, 0.7 Mbps on average</li>
+        <li>1600×1006, 1.6 Mbps on average</li>
+        <li>2400×1508 (original), 3.5 Mbps on average</li>
+      </ul>
+      <p>In the playlist, the original came first.</p>
+
+      <h2 id="s02">Why being first made it slow</h2>
+      <p>A playlist lists its quality levels in order. Many players, including the one built into the iPhone, start with the first level and then move up or down depending on the connection.</p>
+      <p>The first level needed 3.5 Mbps and the line only had 3, so the opening seconds downloaded more slowly than they played. All the player could do was spin. And that 3 Mbps is shared: with two or three people watching at once, each gets about 1 Mbps.</p>
+      <figure class="n-fig n-bars" role="img" aria-label="Bandwidth needed: original 3.5, 1600 level 1.6, 960 level 0.7; the server line is 3 Mbps">
+        <div class="n-bars__in"><span class="n-bars__cap"><em>Line: 3 Mbps</em></span><div class=over><span>Original</span><i><u style="width:87.5%"></u></i><b>3.5</b></div><div><span>1600</span><i><u style="width:40%"></u></i><b>1.6</b></div><div><span>960</span><i><u style="width:17.5%"></u></i><b>0.7</b></div></div>
+        <figcaption>Average bandwidth each level needs, in Mbps. Only the original crosses the line, and it was listed first.</figcaption>
+      </figure>
+      <p class="n-key">Whichever level comes first in the playlist decides how long people wait after tapping play.</p>
+
+      <h2 id="s03">Step one: stop the bleeding with what I had</h2>
+      <p>One change cost nothing and could be made on the spot: start the playlist at the 960 level, cap it at 1600, and take the original out for now.</p>
+<pre><code><i># Sketch; bitrate etc. omitted</i>
+#EXT-X-STREAM-INF:RESOLUTION=960x604
+mobile/index.m3u8
+#EXT-X-STREAM-INF:RESOLUTION=1600x1006
+clear/index.m3u8</code></pre>
+      <p>The trade-off was clear: playback started faster, but the sharpest level was gone.</p>
+
+      <h2 id="s04">Step two: hand the video to a CDN</h2>
+      <p>The underlying problem was that the video left from one small server. With a CDN, it downloads from a node close to the visitor and no longer uses the server’s bandwidth, so the original level came back too.</p>
+      <p>I did three more things along the way:</p>
+      <ul>
+        <li><strong>Start at 1600.</strong> With bandwidth no longer the bottleneck, playback can start sharper, then move up to the original or down to 960.</li>
+        <li><strong>Fall back automatically.</strong> The player tries the CDN, then my own server, then a single MP4 file. If one fails, it moves to the next and resumes from the same position.</li>
+        <li><strong>Cap usage.</strong> Bandwidth is limited to 50 Mbps, in case someone tries to run up the traffic.</li>
+      </ul>
+      <p>There was one side effect. Once the video moved to the CDN, my server no longer saw the video requests, and playback stats stopped. The fix was to have the player send a tiny ping when playback starts and when it reaches the end, carrying only which video and which event.</p>
+
+      <h2 id="s05">Three things I wrote down</h2>
+      <ol>
+        <li>When something is slow, measure each part before deciding what to change.</li>
+        <li>Stop the problem with what you already have, then do the step that costs money or takes time to set up.</li>
+        <li>After changing the route, check whether the things the old route gave you for free, such as stats, still work.</li>
+      </ol>
+      <p class="n-date"><time datetime="2026-12">Written in December 2026</time><br>Code shown here is simplified for illustration.</p>
+    </article>
+
+    <nav class="n-pager" aria-label="More notes">
+      <a class="n-pager__prev" href="/notes/en/text-size-jump.html"><small>Previous</small><span>I opened the page and the text grew by itself</span></a>
+      <a class="n-pager__next" href="/notes/en/deploy-permissions.html"><small>Next</small><span>A release took the site down: permissions came with the archive</span></a>
+    </nav>
+
+
+    <footer>
+      <div class="n-foot">
+        <span class="n-sign"><b>liu liang</b><span>Forward Deployed Engineer</span></span>
+      </div>
+      <div class="site-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">晋ICP备2026014643号-2</a></div>
+    </footer>
+  </main>
+  <script src="/assets/js/back.js?v=20261217-1"></script>
+  <script src="/assets/js/note.js?v=20261218-all1"></script>
+</body>
+</html>

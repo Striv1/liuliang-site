@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>发布之后网站打不开了：文件权限跟着压缩包上了服务器 · 刘梁</title>
+  <meta name="description" content="一次很小的改动，发布后首页 403、其他文件 404。代码没问题，是打包环境的默认权限跟着压缩包一起上了服务器。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="刘梁">
+  <meta property="og:title" content="发布之后网站打不开了：文件权限跟着压缩包上了服务器">
+  <meta property="og:description" content="一次很小的改动，发布后首页 403、其他文件 404。代码没问题，是打包环境的默认权限跟着压缩包一起上了服务器。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://liuliang.xin/notes/deploy-permissions.html">
+  <meta property="og:image" content="https://liuliang.xin/assets/images/notes/og-deploy-permissions.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liuliang.xin/assets/images/notes/og-deploy-permissions.jpg">
+  <meta name="twitter:site" content="@decisicon">
+  <link rel="canonical" href="https://liuliang.xin/notes/deploy-permissions.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/deploy-permissions.html">
+  <link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/deploy-permissions.html">
+  <link rel="alternate" hreflang="x-default" href="https://liuliang.xin/notes/deploy-permissions.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <script src="/assets/js/theme-init.js?v=20261217-auto1"></script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261218-all1">
+  <link rel="stylesheet" href="/assets/css/note.css?v=20261218-all1">
+</head>
+<body class="demo-page note-page n-plain">
+  <main class="note">
+    <div class="n-top">
+      <div class="n-brand"><a class="n-back" href="/notes/" data-back><i class="back-arrow" aria-hidden="true">←</i>笔记</a><a class="n-brand__home" href="/" data-back aria-label="回到刘梁的首页"><img src="/assets/images/brand/avatar.webp?v=1" alt="" width="28" height="28"><b>刘梁</b></a></div>
+      <div class="n-tools">
+        <a class="n-lang" href="/notes/en/deploy-permissions.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+        <button class="n-theme" type="button" aria-label="切换为深色">
+          <svg class="n-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1z"/></svg>
+          <svg class="n-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M4.8 15.2l1.3-1.3M13.9 6.1l1.3-1.3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <header class="n-head">
+      <h1><span class="n-nb">发布之后网站打不开了：</span><span class="n-nb">文件权限跟着压缩包</span><span class="n-nb">上了服务器</span></h1>
+      <p class="n-lead">一次很小的改动，发布之后首页 403，其他文件 404，持续了大约一两分钟。代码没有问题，发布脚本之前也一直好用。出问题的是<strong>文件权限</strong>：这次打包的环境默认权限更严，权限跟着压缩包一起上了服务器。</p>
+    </header>
+
+    <article class="n-body">
+      <h2 id="s01">发布是怎么做的</h2>
+      <p>本地构建，打成压缩包，传到服务器，解压成一个带时间戳的新目录，再把 <code>current</code> 这个软链指向新目录，最后访问几个页面确认。</p>
+      <p>Nginx 只认 <code>current</code>。旧目录留着，出问题可以指回去。</p>
+
+      <h2 id="s02">哪一步出了问题</h2>
+      <p>最后一步的检查报了 403。上服务器一看，新目录的权限是 <code class="n-nowrap">drwx------</code>：只有所有者能进。</p>
+      <p>Nginx 用的是另一个账号。它进不了目录，首页就回 403；目录里的文件它读不到，就回 404。</p>
+      <p>往回找原因：这次是在一个 umask 为 077 的环境里构建的。umask 决定新建文件的默认权限，077 的意思是除了我自己，谁都不给。打包时权限会一起记进压缩包，解压时原样还原。</p>
+      <figure class="n-fig n-flow" role="img" aria-label="打包时权限一起进了压缩包，解压时原样还原，Nginx 用另一个账号来读就进不去">
+        <div class="n-flow__in">
+        <div class="n-flow__row"><div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 19H18V21H14z"/><path d="M6,2V28a2,2,0,0,0,2,2H24a2,2,0,0,0,2-2V2ZM24,28H8V16H24Zm0-14H8V10H24ZM8,8V4H24V8Z"/></svg><b>打包</b><small>权限 077，一起进了压缩包</small></div><div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.17,6l3.42,3.41.58.59H28V26H4V6h7.17m0-2H4A2,2,0,0,0,2,6V26a2,2,0,0,0,2,2H28a2,2,0,0,0,2-2V10a2,2,0,0,0-2-2H16L12.59,4.59A2,2,0,0,0,11.17,4Z"/></svg><b>解压</b><small>原样还原，只有所有者能进</small></div><div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M24,14H22V8A6,6,0,0,0,10,8v6H8a2,2,0,0,0-2,2V28a2,2,0,0,0,2,2H24a2,2,0,0,0,2-2V16A2,2,0,0,0,24,14ZM12,8a4,4,0,0,1,8,0v6H12ZM24,28H8V16H24Z"/></svg><b>Nginx 来读</b><small>进不去，首页 403</small></div></div>
+        </div>
+      </figure>
+      <p>之前一直没事，是因为之前打包的环境用的是常见的 022。</p>
+      <p class="n-key">压缩包带走的不只是文件内容，还有权限。</p>
+
+      <h2 id="s03">当场怎么处理</h2>
+      <p>有两条路：把 <code>current</code> 指回上一个版本，或者把新目录的权限改对。我选了后一条，一条命令：</p>
+<pre><code>chmod -R u=rwX,go=rX 新版本目录</code></pre>
+      <p>大写的 X 表示：目录给进入的权限，普通文件不给执行的权限。改完网站马上恢复。</p>
+
+      <h2 id="s04">怎么让它不再发生</h2>
+      <p>在发布脚本里，解压之后、切换软链之前，加上同一条命令。这样不管在什么环境里打包，上线的目录权限都是对的。</p>
+<pre><code>tar -xzf - -C "$release_dir"
+<i># 新加：统一放开读权限</i>
+chmod -R u=rwX,go=rX "$release_dir"
+ln -sfn "$release_dir" current</code></pre>
+      <p>然后用改过的脚本完整重发了一次，确认一次通过。</p>
+
+      <h2 id="s05">还没做的</h2>
+      <p>现在的检查是在切换之后才做的，所以问题是上线了才发现。更好的顺序是先检查新目录，没问题再切换；或者检查失败时自动指回上一个版本。这两样都还没做。</p>
+
+      <h2 id="s06">我记下的三条</h2>
+      <ol>
+        <li>发布脚本不能假设打包的环境。权限这类东西，脚本里自己定。</li>
+        <li>检查要放在切换之前。</li>
+        <li>留着上一个版本，出事时才有退路。</li>
+      </ol>
+      <p class="n-date"><time datetime="2026-12">写于 2026 年 12 月</time><br>文中代码是简化后的示意。</p>
+    </article>
+
+    <nav class="n-pager" aria-label="更多笔记">
+      <a class="n-pager__prev" href="/notes/video-first-play.html"><small>上一篇</small><span>3 Mbps 的服务器，怎么让视频点开就播</span></a>
+      <a class="n-pager__next" href="/notes/slides-comfort.html"><small>下一篇</small><span>一份 20 页的演示材料，怎么改到看着舒服</span></a>
+    </nav>
+
+    <footer>
+      <div class="n-foot">
+        <span class="n-sign"><b>刘梁</b><span>企业 AI 落地工程师（FDE）</span></span>
+      </div>
+      <div class="site-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026014643号-2</a></div>
+    </footer>
+  </main>
+  <script src="/assets/js/back.js?v=20261217-1"></script>
+  <script src="/assets/js/note.js?v=20261218-all1"></script>
+</body>
+</html>

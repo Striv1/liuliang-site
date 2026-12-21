@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3 Mbps 的服务器，怎么让视频点开就播 · 刘梁</title>
+  <meta name="description" content="服务器出口约 3 Mbps，播放器起步选的那一档要 3.5 Mbps。先调播放列表的顺序止住问题，再把视频交给 CDN。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="刘梁">
+  <meta property="og:title" content="3 Mbps 的服务器，怎么让视频点开就播">
+  <meta property="og:description" content="服务器出口约 3 Mbps，播放器起步选的那一档要 3.5 Mbps。先调播放列表的顺序止住问题，再把视频交给 CDN。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://liuliang.xin/notes/video-first-play.html">
+  <meta property="og:image" content="https://liuliang.xin/assets/images/notes/og-video-first-play.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liuliang.xin/assets/images/notes/og-video-first-play.jpg">
+  <meta name="twitter:site" content="@decisicon">
+  <link rel="canonical" href="https://liuliang.xin/notes/video-first-play.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/video-first-play.html">
+  <link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/video-first-play.html">
+  <link rel="alternate" hreflang="x-default" href="https://liuliang.xin/notes/video-first-play.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <script src="/assets/js/theme-init.js?v=20261217-auto1"></script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261218-all1">
+  <link rel="stylesheet" href="/assets/css/note.css?v=20261218-all1">
+</head>
+<body class="demo-page note-page n-plain">
+  <main class="note">
+    <div class="n-top">
+      <div class="n-brand"><a class="n-back" href="/notes/" data-back><i class="back-arrow" aria-hidden="true">←</i>笔记</a><a class="n-brand__home" href="/" data-back aria-label="回到刘梁的首页"><img src="/assets/images/brand/avatar.webp?v=1" alt="" width="28" height="28"><b>刘梁</b></a></div>
+      <div class="n-tools">
+        <a class="n-lang" href="/notes/en/video-first-play.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+        <button class="n-theme" type="button" aria-label="切换为深色">
+          <svg class="n-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1z"/></svg>
+          <svg class="n-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M4.8 15.2l1.3-1.3M13.9 6.1l1.3-1.3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <header class="n-head">
+      <h1><span class="n-nb">3 Mbps 的服务器，</span><span class="n-nb">怎么让视频点开就播</span></h1>
+      <p class="n-lead">我的个人站上有一段演示视频。手机上点开，要转很久才开始播。查下来，问题出在两个数字上：服务器出口带宽约 <strong>3 Mbps</strong>，而播放器起步选的那一档视频，平均要 <strong>3.5 Mbps</strong>。</p>
+    </header>
+
+    <article class="n-body">
+      <h2 id="s01">先量，再猜</h2>
+      <p>我分别量了三样东西：播放列表下载要多久，每一档清晰度第一个分段的下载速度，服务器出口的实际带宽。</p>
+      <p>结论很一致：不管哪一档，下载速度都停在 3 Mbps 上下。这是服务器套餐的上限。</p>
+      <p>视频切成了三档：</p>
+      <ul>
+        <li>960×604，平均 0.7 Mbps</li>
+        <li>1600×1006，平均 1.6 Mbps</li>
+        <li>2400×1508（原画），平均 3.5 Mbps</li>
+      </ul>
+      <p>播放列表里，原画排在第一位。</p>
+
+      <h2 id="s02">为什么排第一位就慢</h2>
+      <p>播放列表里，各档清晰度是按顺序写的。很多播放器，包括 iPhone 自带的，会先从第一档开始播，再根据网速往上或往下调。</p>
+      <p>第一档要 3.5 Mbps，线路只有 3 Mbps，开头几秒的数据下得比播得慢，只能转圈。而且这 3 Mbps 是所有访客共用的，两三个人同时看，每人只剩 1 Mbps 左右。</p>
+      <figure class="n-fig n-bars" role="img" aria-label="三档视频需要的带宽：原画 3.5，1600 档 1.6，960 档 0.7，服务器出口是 3 Mbps">
+        <div class="n-bars__in"><span class="n-bars__cap"><em>出口 3 Mbps</em></span><div class=over><span>原画</span><i><u style="width:87.5%"></u></i><b>3.5</b></div><div><span>1600</span><i><u style="width:40%"></u></i><b>1.6</b></div><div><span>960</span><i><u style="width:17.5%"></u></i><b>0.7</b></div></div>
+        <figcaption>每一档平均需要的带宽（Mbps）。只有原画越过了虚线，它偏偏排在第一位。</figcaption>
+      </figure>
+      <p class="n-key">播放列表里谁排第一，谁就决定了点开要等多久。</p>
+
+      <h2 id="s03">第一步：在现有条件下先止住</h2>
+      <p>不花钱、当场就能做的改法：播放列表改成从 960 档起步，最高只到 1600 档，原画档先拿掉。</p>
+<pre><code><i># 示意，省略了码率等字段</i>
+#EXT-X-STREAM-INF:RESOLUTION=960x604
+mobile/index.m3u8
+#EXT-X-STREAM-INF:RESOLUTION=1600x1006
+clear/index.m3u8</code></pre>
+      <p>代价很明确：点开快了，最清晰的那一档没有了。</p>
+
+      <h2 id="s04">第二步：把视频交给 CDN</h2>
+      <p>根本问题是视频从那台小服务器出去。接入 CDN 之后，视频从离访客近的节点下载，不再占服务器的带宽，原画档也加了回来。</p>
+      <p>顺带做了三件事：</p>
+      <ul>
+        <li><strong>起步档改成 1600。</strong>带宽不再是瓶颈，起步可以清晰一点，再按网速升到原画或降到 960。</li>
+        <li><strong>出错自动退回。</strong>CDN 上的视频、自己服务器上的视频、单个 MP4 文件，按这个顺序试，哪一环出错就换下一个，从刚才的位置接着播。</li>
+        <li><strong>用量封顶。</strong>带宽设了 50 Mbps 的上限，防止被人恶意刷流量。</li>
+      </ul>
+      <p>还有一个副作用：视频走 CDN 之后，服务器看不到视频请求了，播放统计就断了。补法是让播放器在“开始播放”和“看到结尾”时各发一次很小的通知，只带是哪个视频、什么事件。</p>
+
+      <h2 id="s05">我记下的三条</h2>
+      <ol>
+        <li>慢的时候，先量每一段各花多久，再决定改哪里。</li>
+        <li>先用手头的条件把问题止住，再做要花钱、要等开通的那一步。</li>
+        <li>换了线路之后，检查原来靠这条线路顺带得到的东西还在不在，比如统计。</li>
+      </ol>
+      <p class="n-date"><time datetime="2026-12">写于 2026 年 12 月</time><br>文中代码是简化后的示意。</p>
+    </article>
+
+    <nav class="n-pager" aria-label="更多笔记">
+      <a class="n-pager__prev" href="/notes/text-size-jump.html"><small>上一篇</small><span>点进网页，字自己变大了</span></a>
+      <a class="n-pager__next" href="/notes/deploy-permissions.html"><small>下一篇</small><span>发布之后网站打不开了：文件权限跟着压缩包上了服务器</span></a>
+    </nav>
+
+    <footer>
+      <div class="n-foot">
+        <span class="n-sign"><b>刘梁</b><span>企业 AI 落地工程师（FDE）</span></span>
+      </div>
+      <div class="site-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026014643号-2</a></div>
+    </footer>
+  </main>
+  <script src="/assets/js/back.js?v=20261217-1"></script>
+  <script src="/assets/js/note.js?v=20261218-all1"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 为什么会答错？ · 刘梁</title>
+  <meta name="description" content="同样 100 份简历、同一个问题，正确答案是 18 人。常见的做法答了 40 人，用了 14 分钟；换一种做法，22 秒答对。90 秒看结果，也可以看完整的 10 分钟实录。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="刘梁">
+  <meta property="og:title" content="AI 为什么会答错？">
+  <meta property="og:description" content="同样 100 份简历、同一个问题，正确答案是 18 人。常见的做法答了 40 人，用了 14 分钟；换一种做法，22 秒答对。90 秒看结果，也可以看完整的 10 分钟实录。">
+  <meta property="og:url" content="https://liuliang.xin/ahs-demo.html">
+  <meta property="og:image" content="https://liuliang.xin/assets/images/brand/og-demo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liuliang.xin/assets/images/brand/og-demo.jpg">
+  <meta name="twitter:site" content="@decisicon">
+  <link rel="canonical" href="https://liuliang.xin/ahs-demo.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/ahs-demo.html">
+  <link rel="alternate" hreflang="en" href="https://liuliang.xin/ahs-demo-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://liuliang.xin/ahs-demo.html">
+  <script src="/assets/js/theme-init.js?v=20261217-auto1"></script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1">
+  <link rel="stylesheet" href="/assets/css/note.css?v=1">
+</head>
+<body class="demo-page note-page n-plain">
+  <main class="note n-demo">
+    <div class="n-top">
+      <div class="n-brand"><a class="n-back" href="/" data-back><i class="back-arrow" aria-hidden="true">←</i>返回</a><a class="n-brand__home" href="/" data-back aria-label="回到刘梁的首页"><img src="/assets/images/brand/avatar.webp?v=1" alt="" width="28" height="28"><b>刘梁</b></a></div>
+      <div class="n-tools">
+        <a class="n-lang" href="/ahs-demo-en.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+        <button class="n-theme" type="button" aria-label="切换为深色">
+          <svg class="n-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1z"/></svg>
+          <svg class="n-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M4.8 15.2l1.3-1.3M13.9 6.1l1.3-1.3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <header class="n-head">
+      <h1>AI 为什么会答错？</h1>
+      <p class="n-lead">把知识库接上 AI，问一句业务问题，几秒就有答案，看着也很像样。可它不一定对。我拿 100 份简历做了一次实测，同一个问题，<strong>正确答案是 <span class="n-nowrap">18 人</span>，常见的做法答了 <span class="n-nowrap">40 人</span></strong>。</p>
+    </header>
+
+    <article class="n-body">
+      <figure class="n-video">
+        <div class="n-stage">
+          <div class="n-cover">
+            <canvas aria-hidden="true"></canvas>
+            <div class="n-cover__in">
+              <p class="n-cover__title">7 道题，本体全部答对</p>
+              <table class="n-cover__table"><thead><tr><th scope="col">题目</th><th scope="col">正确答案</th><th scope="col">RAG</th><th scope="col">本体</th></tr></thead><tbody><tr><th scope="row">第 1 题</th><td>18 人</td><td class="is-bad">40 人</td><td class="is-ok">18 人</td></tr><tr><th scope="row">第 2 题</th><td>58 人</td><td class="is-bad">64 人</td><td class="is-ok">58 人</td></tr><tr><th scope="row">第 3 题</th><td>12 人</td><td class="is-bad">13 人</td><td class="is-ok">12 人</td></tr><tr><th scope="row">第 4–7 题</th><td>46 / 12 / 10 / 10</td><td class="is-ok">一致</td><td class="is-ok">一致</td></tr></tbody></table>
+              <p class="n-cover__foot">第 1 题用时：RAG 14 分 15 秒，本体 22 秒</p>
+              <dl class="n-cover__mini"><div><dt>正确答案</dt><dd class="">18 人</dd></div><div><dt>RAG</dt><dd class="is-bad">40 人</dd></div><div><dt>本体</dt><dd class="is-ok">18 人</dd></div></dl>
+            </div>
+            <button class="n-cover__play" type="button" aria-label="播放精华版，1 分 26 秒"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.8 6z"/></svg>播放 · 1:26</button>
+          </div>
+          <video class="demo__player" data-origin-hls="assets/videos/ahs-highlight-hls-20261210/master-v3.m3u8" data-origin-mp4="assets/videos/ahs-highlight-20261210.mp4" data-video="hl" width="2400" height="1508" controls preload="none"
+          aria-label="精华版：AHS 与飞书的简历筛选对比，1 分 26 秒" poster="assets/images/projects/screenshots/ahs-highlight-poster.webp?v=1">
+          <source src="https://video.liuliang.xin/assets/videos/ahs-highlight-hls-20261210/master-v5.m3u8" type="application/vnd.apple.mpegurl">
+          <source src="https://video.liuliang.xin/assets/videos/ahs-highlight-20261210.mp4" type="video/mp4">
+          <a href="assets/videos/ahs-highlight-20261210.mp4">打开 MP4 视频</a>
+          </video>
+        </div>
+        <figcaption>精华版 · 1 分 26 秒</figcaption>
+      </figure>
+      <h2 id="s01">怎么测的</h2>
+      <p>100 份模拟简历，7 道题，每道都有标准答案。一边是飞书 Agent，用的是常见的 RAG；一边是 AHS，用的是本体。两边用同一个模型。</p>
+      <p>第 1 题是：谁亲自用过 Python、在医疗项目里当过技术负责人、参与满半年？</p>
+
+      <h2 id="s02">结果</h2>
+      <p>第 1 题，RAG 答了 <span class="n-nowrap">40 人</span>，用了 <span class="n-nowrap">14 分 15 秒</span>；本体答了 <span class="n-nowrap">18 人</span>，用了 <span class="n-nowrap">22 秒</span>。</p>
+      <p>7 道题里，本体全部答对，RAG 错了 <span class="n-nowrap">3 道</span>。</p>
+
+      <h2 id="s03">为什么会答错</h2>
+      <p>RAG 的做法是：让 AI 去翻文档，找到看着相关的段落，拼出答案。</p>
+      <p>问题就出在“看着相关”。条件一多，不符合的人也容易被算进来。</p>
+      <p>本体换了个思路：先把简历里的人、项目、职务、时间理清楚，再按条件一条条查。每个名字都对得上简历原文。</p>
+      <p class="n-key">AI 答得像样，不等于答得对。</p>
+
+      <h2 id="s04">完整实录</h2>
+      <p>从出题到逐题核对，10 分钟的完整过程。</p>
+      <figure class="n-video">
+        <video class="demo__player" data-origin-hls="assets/videos/ahs-hls-20261113/master-v3.m3u8" data-origin-mp4="assets/videos/ahs-feishu-demo-compatible.mp4" data-video="full" width="2400" height="1508" controls preload="none"
+          aria-label="完整实录：AHS 与飞书的简历筛选对比，10 分 17 秒" poster="assets/images/projects/screenshots/ahs-feishu-demo.webp?v=1">
+          <source src="https://video.liuliang.xin/assets/videos/ahs-hls-20261113/master-v5.m3u8" type="application/vnd.apple.mpegurl">
+          <source src="https://video.liuliang.xin/assets/videos/ahs-feishu-demo-compatible.mp4" type="video/mp4">
+          <a href="assets/videos/ahs-feishu-demo-compatible.mp4">打开 MP4 视频</a>
+          </video>
+        <figcaption>完整实录 · 10 分 17 秒</figcaption>
+      </figure>
+    </article>
+
+    <footer>
+      <div class="n-foot">
+        <span class="n-sign"><b>刘梁</b><span>企业 AI 落地工程师（FDE）</span></span>
+      </div>
+      <div class="site-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026014643号-2</a></div>
+    </footer>
+  </main>
+  <script src="/assets/js/back.js?v=1"></script>
+  <script src="/assets/js/note.js?v=1"></script>
+  <script src="/assets/js/demo-player.js?v=1"></script>
+  <script src="/assets/js/star-cover.js?v=1"></script>
+</body>
+</html>

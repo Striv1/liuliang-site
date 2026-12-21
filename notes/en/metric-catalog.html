@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One slow API shouldn’t hold up the page: three fixes · Liu Liang</title>
+  <meta name="description" content="Show first and narrow later, download the graph library only when needed, and don’t ask for what you can work out. The slow API is still slow; the page just no longer waits for it.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Liu Liang">
+  <meta property="og:title" content="One slow API shouldn’t hold up the page: three fixes">
+  <meta property="og:description" content="Show first and narrow later, download the graph library only when needed, and don’t ask for what you can work out. The slow API is still slow; the page just no longer waits for it.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://liuliang.xin/notes/en/metric-catalog.html">
+  <meta property="og:image" content="https://liuliang.xin/assets/images/notes/og-en-metric-catalog.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liuliang.xin/assets/images/notes/og-en-metric-catalog.jpg">
+  <meta name="twitter:site" content="@decisicon">
+  <link rel="canonical" href="https://liuliang.xin/notes/en/metric-catalog.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/metric-catalog.html">
+  <link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/metric-catalog.html">
+  <link rel="alternate" hreflang="x-default" href="https://liuliang.xin/notes/metric-catalog.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <script src="/assets/js/theme-init.js?v=20261217-auto1"></script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261218-all1">
+  <link rel="stylesheet" href="/assets/css/note.css?v=20261218-all1">
+</head>
+<body class="demo-page note-page n-plain">
+  <main class="note">
+    <div class="n-top">
+      <div class="n-brand"><a class="n-back" href="/notes/en/" data-back><i class="back-arrow" aria-hidden="true">←</i>Notes</a><a class="n-brand__home" href="/en.html" data-back aria-label="Back to Liu Liang’s home page"><img src="/assets/images/brand/avatar.webp?v=1" alt="" width="28" height="28"><b>liu liang</b></a></div>
+      <div class="n-tools">
+        <a class="n-lang" href="/notes/metric-catalog.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中</a>
+        <button class="n-theme" type="button" aria-label="Switch to dark mode">
+          <svg class="n-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1z"/></svg>
+          <svg class="n-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M4.8 15.2l1.3-1.3M13.9 6.1l1.3-1.3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <header class="n-head">
+      <h1>One slow API shouldn’t hold up the page: three fixes</h1>
+      <p class="n-lead">In a client environment, opening the metric catalog in the DataOS console meant staring at a skeleton screen for <strong>8 to 14 seconds</strong>. All the page does is list published metrics. In one day, over three changes, I got it to the point where nobody has to sit through that wait. The slow API is still slow today. <strong>The page just no longer waits for it.</strong></p>
+    </header>
+
+    <article class="n-body">
+      <h2 id="s01">Find out where it’s slow</h2>
+      <p>The page reads two things when it opens:</p>
+      <ul>
+        <li><strong>The metric list</strong>: which metrics have been published.</li>
+        <li><strong>Project bindings</strong>: which metrics belong to the selected ontology project, and which ontology object each is attached to. In the client environment, this takes 8 to 14 seconds.</li>
+      </ul>
+      <p>The original code showed nothing until both had arrived:</p>
+<pre><code><i>// Before: wait for both, or skeleton</i>
+{loading || scope.loading
+  ? &lt;Skeleton /&gt;
+  : &lt;MetricList /&gt;}</code></pre>
+      <p>A page opens only as fast as the slowest API it waits for. So my first question was: does this page really need to wait for that one?</p>
+      <p>The bindings do just two things: narrow the list to the current project, and add the ontology object to each metric. The metrics themselves can be shown without them.</p>
+      <p class="n-key">Separate the data you need in order to show anything from the data that only narrows or enriches it. The second kind can arrive late.</p>
+
+      <h2 id="s02">Change one: show first, narrow later</h2>
+      <p>Until the bindings have loaded, treat every metric as in scope and show it. Once they have, narrow the list to the project and fill in the ontology objects.</p>
+      <figure class="n-fig n-lanes" role="img" aria-label="Before, a skeleton the whole time; after, all metrics first, narrowed when the slow API returns">
+        <div class="n-lanes__in">
+        <div><span>Before</span><p><i class="w two">Skeleton, 8–14 s</i><i class="k">Project metrics</i></p></div>
+        <div><span>After</span><p><i class="w"></i><i class="g">All metrics, right away</i><i class="k">Project metrics</i></p></div>
+        </div>
+        <figcaption>Time runs left to right; a sketch, not to scale. The slow API returns at the same moment. What changed is what you see until then.</figcaption>
+      </figure>
+<pre><code><i>// Bindings still loading: all in scope</i>
+const inScope = (m) =&gt;
+  !scope.project ||
+  scope.loading ||
+  scope.bindings(m).length &gt; 0;
+
+const shown = metrics.filter(inScope);
+
+{loading
+  ? &lt;Skeleton /&gt;
+  : &lt;MetricList items={shown} /&gt;}
+
+{scope.loading &amp;&amp;
+  &lt;Hint&gt;Filtering by project…&lt;/Hint&gt;}</code></pre>
+      <p>The cost is that the list gets shorter the moment the bindings arrive. Users see all metrics first, then only their project’s. My judgement was that this, with a small line saying the list is being filtered, beats looking at a blank page for ten-odd seconds.</p>
+      <p>The same commit added a cache:</p>
+      <ul>
+        <li>Bindings go into <code>sessionStorage</code> once loaded. The key includes the tenant and project, and only the fields the page uses are stored.</li>
+        <li>On the next visit, cached data is shown first. If it’s under 5 minutes old, there’s no new request. If it’s older, the old data is shown while a fresh copy loads in the background.</li>
+        <li>If the reload fails but there is cached data, keep using it and don’t show an error.</li>
+        <li>The “Retry” button clears the cache before loading again.</li>
+      </ul>
+<pre><code><i>// key = tenant + project</i>
+const cached = readCache(key);
+if (cached) {
+  setResult(cached);   <i>// show it first</i>
+  <i>// under 5 minutes old: no new request</i>
+  if (isFresh(cached)) return;
+}
+
+fetchBindings()
+  .then(data =&gt; {
+    writeCache(key, data);
+    setResult(data);
+  })
+  .catch(() =&gt; {
+    <i>// cached copy? keep it, no error</i>
+    if (!cached) showError();
+  });</code></pre>
+      <p>Think through the cost of a cache first. If someone changes a binding within those 5 minutes, this user still sees the old one until the cache expires or they click Retry. Bindings are configuration, not business data, and they don’t change often, so I accept that.</p>
+      <p>I used <code>sessionStorage</code> rather than <code>localStorage</code> because it disappears when the tab closes. Last week’s bindings won’t still be around today.</p>
+      <p>Finally, I added a test that turns “it’s faster” into something checkable: on a second visit to the same project, the slow API has been called only once.</p>
+<pre><code>it('uses cache on revisit', async () =&gt; {
+  <i>// enter → leave → enter again</i>
+  expect(slowApi)
+    .toHaveBeenCalledTimes(1);
+});</code></pre>
+
+      <h2 id="s03">Change two: download the graph library only when needed</h2>
+      <p>The catalog has two views: a list and a source graph. The graph needs a drawing library, which used to download with the page. People who never opened the graph were waiting for it too.</p>
+<pre><code>const MetricGraphView = lazy(
+  () =&gt; import('./MetricGraphView')
+);
+
+<i>// Opening: "Opening source graph…"</i>
+&lt;Suspense fallback={&lt;Opening /&gt;}&gt;
+  &lt;MetricGraphView /&gt;
+&lt;/Suspense&gt;</code></pre>
+      <p>It’s only a few lines. The cost is one extra download the first time you switch to the graph, so there has to be an “Opening…” message there. It can’t be left blank.</p>
+
+      <h2 id="s04">Change three: if you can work it out, don’t ask</h2>
+      <p>The source graph used to have an “upstream” column showing which processing job produced each source table. To fill it, the page sent a set of requests for every table. More tables, more requests.</p>
+      <p>I made two decisions.</p>
+      <p><strong>First, drop the “upstream” column.</strong> Anyone who wants it can find it in the metric’s details. The graph no longer looks it up for every table.</p>
+      <p><strong>Second, work out which ontology object a metric belongs to in a different way.</strong> That used to come from the slow bindings API. But each object type already records which table it maps to, and we also know which table each metric reads. Match the two by table name and you have the answer. The object type API takes about 0.1 seconds. Only when there’s no match, or one table maps to several objects, do we fall back to waiting for the slow API.</p>
+<pre><code><i>// metric's table = object type's table</i>
+const hits =
+  objectsByTable.get(tableOf(metric))
+  ?? [];
+
+<i>// exactly one match: use it</i>
+if (hits.length === 1) return hits;
+
+<i>// none or ambiguous: wait for slow API</i>
+return fromSlowBindings(metric);</code></pre>
+      <p>In the graph, this also removed the jump that change one had left behind. Before the slow API returns, the graph is already narrowed to tables that belong to the project’s objects, so tables from outside the project no longer appear and then vanish.</p>
+      <p class="n-key">Removing a feature is sometimes better than optimising it. If fast data you already have can give you the answer, don’t ask the slow API.</p>
+
+      <h2 id="s05">Not solved</h2>
+      <p>That API still takes 8 to 14 seconds. All the front end does is spare users the wait; the problem itself hasn’t been touched. I haven’t yet found out why it’s slow. The next step is to look at it with the back end.</p>
+      <p>The list view also still has that jump from everything to the narrowed list. The approach used in the graph would remove it there too.</p>
+
+      <h2 id="s06">Three things I wrote down</h2>
+      <ol>
+        <li>Separate what you must wait for from what can arrive late. The page waits only for the first.</li>
+        <li>Before adding a cache, answer three questions: who will see stale data, how stale can it get, and how do they refresh it by hand?</li>
+        <li>Give every speed-up a test. Turn “it’s faster” into an assertion that can fail.</li>
+      </ol>
+      <p class="n-date"><time datetime="2026-11">Written in November 2026</time><br>Code shown here is simplified for illustration.</p>
+    </article>
+
+    <nav class="n-pager" aria-label="More notes">
+      <a class="n-pager__prev" href="/notes/en/new-version-prompt.html"><small>Previous</small><span>“A new version is available”: why it kept coming back after a refresh</span></a>
+      <a class="n-pager__next" href="/notes/en/text-size-jump.html"><small>Next</small><span>I opened the page and the text grew by itself</span></a>
+    </nav>
+
+
+    <footer>
+      <div class="n-foot">
+        <span class="n-sign"><b>liu liang</b><span>Forward Deployed Engineer</span></span>
+      </div>
+      <div class="site-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">晋ICP备2026014643号-2</a></div>
+    </footer>
+  </main>
+  <script src="/assets/js/back.js?v=20261217-1"></script>
+  <script src="/assets/js/note.js?v=20261218-all1"></script>
+</body>
+</html>

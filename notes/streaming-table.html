@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>回答里的表格，写完整张再给人看 · 刘梁</title>
+  <meta name="description" content="流式回答里的表格会先冒出一串竖线，再一行一行长出来。改成写完整张再显示，中间告诉用户写到第几行。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="刘梁">
+  <meta property="og:title" content="回答里的表格，写完整张再给人看">
+  <meta property="og:description" content="流式回答里的表格会先冒出一串竖线，再一行一行长出来。改成写完整张再显示，中间告诉用户写到第几行。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://liuliang.xin/notes/streaming-table.html">
+  <meta property="og:image" content="https://liuliang.xin/assets/images/notes/og-streaming-table.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liuliang.xin/assets/images/notes/og-streaming-table.jpg">
+  <meta name="twitter:site" content="@decisicon">
+  <link rel="canonical" href="https://liuliang.xin/notes/streaming-table.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/streaming-table.html">
+  <link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/streaming-table.html">
+  <link rel="alternate" hreflang="x-default" href="https://liuliang.xin/notes/streaming-table.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <script src="/assets/js/theme-init.js?v=20261217-auto1"></script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261218-all1">
+  <link rel="stylesheet" href="/assets/css/note.css?v=20261218-all1">
+</head>
+<body class="demo-page note-page n-plain">
+  <main class="note">
+    <div class="n-top">
+      <div class="n-brand"><a class="n-back" href="/notes/" data-back><i class="back-arrow" aria-hidden="true">←</i>笔记</a><a class="n-brand__home" href="/" data-back aria-label="回到刘梁的首页"><img src="/assets/images/brand/avatar.webp?v=1" alt="" width="28" height="28"><b>刘梁</b></a></div>
+      <div class="n-tools">
+        <a class="n-lang" href="/notes/en/streaming-table.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+        <button class="n-theme" type="button" aria-label="切换为深色">
+          <svg class="n-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1z"/></svg>
+          <svg class="n-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M4.8 15.2l1.3-1.3M13.9 6.1l1.3-1.3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <header class="n-head">
+      <h1><span class="n-nb">回答里的表格，</span><span class="n-nb">写完整张再给人看</span></h1>
+      <p class="n-lead">问答的回答是一个字一个字流出来的。正文这样没问题，表格不行：先冒出一串竖线，再一行一行长出来，最后一格经常只有半个词。我改成了<strong>表格写完整张再显示</strong>，中间用一行字告诉用户写到第几行了。</p>
+    </header>
+
+    <article class="n-body">
+      <h2 id="s01">问题在哪</h2>
+      <p>模型用 Markdown 写表格。流式输出时，页面每收到一点内容就重新渲染一次。</p>
+      <p>表格的头两行没到齐之前，渲染器不认它是表格，会把 <code>| 指标 | 单位 |</code> 原样显示成一行字。到齐之后才变成表格，然后一行一行往下长。表格下面的复制和下载按钮，也跟着一张张冒出来。</p>
+      <p>每一步单看都没错，连起来看很生硬。</p>
+
+      <figure class="n-fig" aria-label="同一段回答在三个时刻的样子。改之前：先露出一串竖线，再一行一行长出来。改之后：先显示正在整理表格和已写的行数，写完整张一起出现。">
+        <div class="n-fig__grid" aria-hidden="true">
+          <span class="n-fig__l lb">改之前</span><span class="n-fig__l la">改之后</span>
+          <div class="n-fig__frame b1"><p class="fx-when">开头</p><p class="fx-text">共 3 项，如下：</p><p class="fx-raw">| 指标 | 单位 |</p></div>
+          <div class="n-fig__frame b2"><p class="fx-when">中途</p><p class="fx-text">共 3 项，如下：</p><div class="fx-table"><b>指标</b><b>单位</b><span>订单数</span><span>单</span><span>退货<i class="fx-caret"></i></span><span></span></div></div>
+          <div class="n-fig__frame b3"><p class="fx-when">写完</p><p class="fx-text">共 3 项，如下：</p><div class="fx-table"><b>指标</b><b>单位</b><span>订单数</span><span>单</span><span>退货率</span><span>%</span><span>客单价</span><span>元</span></div><p class="fx-tools">复制 · 下载</p></div>
+          <div class="n-fig__frame a1"><p class="fx-when">开头</p><p class="fx-text">共 3 项，如下：</p><p class="fx-wait"><i></i><span>正在整理表格…</span></p></div>
+          <div class="n-fig__frame a2"><p class="fx-when">中途</p><p class="fx-text">共 3 项，如下：</p><p class="fx-wait"><i></i><span>正在整理表格…已写 1 行</span></p></div>
+          <div class="n-fig__frame a3"><p class="fx-when">写完</p><p class="fx-text">共 3 项，如下：</p><div class="fx-table is-new"><b>指标</b><b>单位</b><span>订单数</span><span>单</span><span>退货率</span><span>%</span><span>客单价</span><span>元</span></div><p class="fx-tools">复制 · 下载</p></div>
+        </div>
+        <figcaption>同一段回答的三个时刻。改之前，表格从一串竖线开始，一行一行长出来。改之后，先告诉你写到第几行，写完整张一起出现。</figcaption>
+      </figure>
+
+      <h2 id="s02">做法：把没写完的那张先扣下</h2>
+      <p>正文还在流出的时候，只看最后一行。它以竖线开头，就说明正在写表格。往上找到这张表的第一行，把整张从正文里拿掉，先不显示。</p>
+<pre><code>function holdPendingTable(text, live) {
+  const done = { text, rows: null };
+  if (!live) return done;
+
+  const lines = text.split('\n');
+  const end = lines.length - 1;
+  <i>// 最后一行不是表格：没有在写的表</i>
+  if (!isTableLine(lines[end]))
+    return done;
+
+  <i>// 往上找到这张表的第一行</i>
+  let start = end;
+  while (isTableLine(lines[start - 1]))
+    start--;
+
+  const kept = lines.slice(0, start);
+  return {
+    text: kept.join('\n'),
+    rows: countRows(lines, start),
+  };
+}</code></pre>
+      <p>扣下期间，页面上显示一行“正在整理表格…已写 N 行”。后面出现空行，或者出现一行不是表格的字，说明这张表写完了，整张一起淡入。</p>
+      <p>有三处要小心：</p>
+      <ul>
+        <li>只扣最后一张。前面已经写完的表格照常显示。</li>
+        <li>代码块里的竖线不算表格。往前数代码块标记的个数，是奇数就说明还在代码块里。</li>
+        <li>回答结束之后原样返回全文，不再扣任何东西。</li>
+      </ul>
+      <p class="n-key">流式输出不等于所有内容都要一个字一个字地给。整体才有意义的东西，攒齐了再给。</p>
+
+      <h2 id="s03">一个坑：淡入动画永远播不完</h2>
+      <p>Markdown 渲染器允许指定“表格用哪个组件来画”。我一开始直接写了一个函数进去。问题是页面每渲染一次，这个函数就是一个新的。React 认为组件换了，就把整张表格拆掉重建。</p>
+      <p>流式输出时每一帧都在渲染，表格每一帧都被重建一次，淡入动画刚开始就被打断，看起来像没有动画。</p>
+<pre><code><i>// 改之前：每次渲染都是一个新函数</i>
+table: (props) =&gt;
+  &lt;AnswerTable {...props} /&gt;
+
+<i>// 改之后：函数只创建一次</i>
+const answerTable = useCallback(
+  (props) =&gt; &lt;AnswerTable {...props} /&gt;,
+  [],
+);</code></pre>
+      <p>把函数固定住之后，表格只创建一次，动画才能完整播完。</p>
+
+      <h2 id="s04">代价</h2>
+      <p>用户看到表格的时间晚了一点。原来第一行出来就能看，现在要等整张写完。“已写 N 行”是为了让这段等待有进度。表格很长的时候等待会更明显，这一点目前没有再做处理。</p>
+
+      <h2 id="s05">我记下的三条</h2>
+      <ol>
+        <li>正文适合边写边给，表格和图适合攒齐了再给。</li>
+        <li>要让人等，就告诉他等到哪了，哪怕只是“已写 3 行”。</li>
+        <li>把“什么时候算写完”写成测试：正在写、刚写完、前面还有一张、在代码块里，各一条。</li>
+      </ol>
+      <p class="n-date"><time datetime="2026-10">写于 2026 年 10 月</time><br>文中代码是简化后的示意。</p>
+    </article>
+
+    <nav class="n-pager" aria-label="更多笔记">
+      <span class="n-pager__prev"></span>
+      <a class="n-pager__next" href="/notes/new-version-prompt.html"><small>下一篇</small><span>“有新版本，请刷新”，点了为什么还在弹</span></a>
+    </nav>
+
+    <footer>
+      <div class="n-foot">
+        <span class="n-sign"><b>刘梁</b><span>企业 AI 落地工程师（FDE）</span></span>
+      </div>
+      <div class="site-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026014643号-2</a></div>
+    </footer>
+  </main>
+  <script src="/assets/js/back.js?v=20261217-1"></script>
+  <script src="/assets/js/note.js?v=20261218-all1"></script>
+</body>
+</html>

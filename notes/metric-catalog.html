@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>不让一个慢接口拖住整页：指标目录提速的三处改动 · 刘梁</title>
+  <meta name="description" content="客户环境里打开指标目录要等 8 到 14 秒。一天里分三次改：先显示再收窄、画图库用到时再下载、能算出来的就不去问。慢接口还是慢，只是页面不再等它。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="刘梁">
+  <meta property="og:title" content="不让一个慢接口拖住整页：指标目录提速的三处改动">
+  <meta property="og:description" content="先显示再收窄、画图库用到时再下载、能算出来的就不去问。一次前端提速的复盘。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://liuliang.xin/notes/metric-catalog.html">
+  <meta property="og:image" content="https://liuliang.xin/assets/images/notes/og-metric-catalog.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liuliang.xin/assets/images/notes/og-metric-catalog.jpg">
+  <meta name="twitter:site" content="@decisicon">
+  <link rel="canonical" href="https://liuliang.xin/notes/metric-catalog.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/metric-catalog.html">
+  <link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/metric-catalog.html">
+  <link rel="alternate" hreflang="x-default" href="https://liuliang.xin/notes/metric-catalog.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <script src="/assets/js/theme-init.js?v=20261217-auto1"></script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261218-all1">
+  <link rel="stylesheet" href="/assets/css/note.css?v=20261218-all1">
+</head>
+<body class="demo-page note-page n-plain">
+  <main class="note">
+    <div class="n-top">
+      <div class="n-brand"><a class="n-back" href="/notes/" data-back><i class="back-arrow" aria-hidden="true">←</i>笔记</a><a class="n-brand__home" href="/" data-back aria-label="回到刘梁的首页"><img src="/assets/images/brand/avatar.webp?v=1" alt="" width="28" height="28"><b>刘梁</b></a></div>
+      <div class="n-tools">
+        <a class="n-lang" href="/notes/en/metric-catalog.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+        <button class="n-theme" type="button" aria-label="切换为深色">
+          <svg class="n-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1z"/></svg>
+          <svg class="n-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M4.8 15.2l1.3-1.3M13.9 6.1l1.3-1.3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <header class="n-head">
+      <h1><span class="n-nb">不让一个慢接口</span><span class="n-nb">拖住整页：</span><span class="n-nb">指标目录提速的三处改动</span></h1>
+      <p class="n-lead">客户环境里，打开 DataOS 控制台的指标目录，要对着骨架屏等 <strong>8 到 14 秒</strong>。这一页只是把已发布的指标列出来。我用了一天，分三次把它改到不用再等那十几秒。慢的那个接口到今天还是慢，<strong>只是页面不再等它</strong>。</p>
+    </header>
+
+    <article class="n-body">
+      <h2 id="s01">先找到慢在哪</h2>
+      <p>这一页打开时要读两样东西：</p>
+      <ul>
+        <li><strong>指标列表</strong>：有哪些已发布的指标。</li>
+        <li><strong>项目指标关联</strong>：哪些指标属于当前选中的本体项目，各自挂在哪个本体对象上。客户环境里，它要 8 到 14 秒。</li>
+      </ul>
+      <p>原来的写法是，两样都到齐了才显示：</p>
+<pre><code><i>// 改之前：任何一个没回来，整页都是骨架屏</i>
+{loading || scope.loading
+  ? &lt;Skeleton /&gt;
+  : &lt;MetricList /&gt;}</code></pre>
+      <p>一页打开有多快，取决于它等的最慢的那个接口。所以我先问的是：这一页真的需要等它吗？</p>
+      <p>关联数据只做两件事：把列表收窄到当前项目，给每个指标补上本体对象。指标本身不靠它也能显示。</p>
+      <p class="n-key">先分清哪些数据是显示必须的，哪些只是用来收窄和补充。后一种可以晚到。</p>
+
+      <h2 id="s02">改动一：先显示，再收窄</h2>
+      <p>关联还没读完的时候，先把所有指标都当作在范围内，显示出来；读完了再收窄到本项目，补上本体对象。</p>
+      <figure class="n-fig n-lanes" role="img" aria-label="改之前整段时间都是骨架屏；改之后先显示全部指标，慢接口返回后再收窄">
+        <div class="n-lanes__in">
+        <div><span>改之前</span><p><i class="w two">骨架屏，8–14 秒</i><i class="k">本项目指标</i></p></div>
+        <div><span>改之后</span><p><i class="w"></i><i class="g">先看到全部指标</i><i class="k">本项目指标</i></p></div>
+        </div>
+        <figcaption>从左到右是时间，示意图，不按比例。慢接口返回的时刻没变，变的是这段时间里看到什么。</figcaption>
+      </figure>
+<pre><code><i>// 关联还没读完时，先当作“都在范围内”</i>
+const inScope = (m) =&gt;
+  !scope.project ||
+  scope.loading ||
+  scope.bindings(m).length &gt; 0;
+
+const shown = metrics.filter(inScope);
+
+{loading
+  ? &lt;Skeleton /&gt;
+  : &lt;MetricList items={shown} /&gt;}
+
+{scope.loading &amp;&amp;
+  &lt;Hint&gt;正在按本体项目筛选指标…&lt;/Hint&gt;}</code></pre>
+      <p>代价是：关联读完的那一刻，列表会变短。用户先看到全部指标，再看到只属于本项目的。我的判断是，配一行小字说明“正在筛选”，比让人对着空白等十几秒好。</p>
+      <p>同一次提交里还加了缓存：</p>
+      <ul>
+        <li class="n-ragged">关联数据读到后存进 <code>sessionStorage</code>，键里带租户和项目，只存页面用得到的几个字段。</li>
+        <li>再次进入时，有缓存就先用缓存显示。没过 5 分钟，不再请求；过了，先显示旧的，同时在后台重读。</li>
+        <li>重读失败但手里有缓存，就继续用缓存，不弹错误。</li>
+        <li>“重试”按钮会先清掉缓存，再读一次。</li>
+      </ul>
+<pre><code><i>// key = 租户 + 项目</i>
+const cached = readCache(key);
+if (cached) {
+  setResult(cached);   <i>// 先显示</i>
+  <i>// 没过 5 分钟，就不再请求</i>
+  if (isFresh(cached)) return;
+}
+
+fetchBindings()
+  .then(data =&gt; {
+    writeCache(key, data);
+    setResult(data);
+  })
+  .catch(() =&gt; {
+    <i>// 手里有缓存就继续用，不报错</i>
+    if (!cached) showError();
+  });</code></pre>
+      <p>缓存的代价要先想清楚：这 5 分钟里如果有人改了指标关联，这个用户看到的还是旧的，直到缓存过期，或者他点了重试。指标关联是配置，不是业务数据，改得不频繁，所以我接受这个代价。</p>
+      <p class="n-ragged">放在 <code>sessionStorage</code> 而不是 <code>localStorage</code>，是因为标签页一关它就没了，不会把上周的关联留到今天。</p>
+      <p>最后配了一个测试，把“变快了”写成一句能检查的话：第二次进入同一个项目，慢接口只被调用一次。</p>
+<pre><code>it('第二次进入直接用缓存', async () =&gt; {
+  <i>// 进入 → 离开 → 再进入</i>
+  expect(slowApi)
+    .toHaveBeenCalledTimes(1);
+});</code></pre>
+
+      <h2 id="s03">改动二：画图库用到时再下载</h2>
+      <p>指标目录有两种看法：列表，和来源图谱。图谱要用一个画图库。它原来跟着页面一起下载，不看图谱的人也在替它等。</p>
+<pre><code>const MetricGraphView = lazy(
+  () =&gt; import('./MetricGraphView')
+);
+
+<i>// Opening：一句“正在打开来源图谱…”</i>
+&lt;Suspense fallback={&lt;Opening /&gt;}&gt;
+  &lt;MetricGraphView /&gt;
+&lt;/Suspense&gt;</code></pre>
+      <p>改动只有几行。代价是第一次切到图谱时要多等一次下载，所以这里必须有一句“正在打开”，不能让它空着。</p>
+
+      <h2 id="s04"><span class="n-nb">改动三：能算出来的，</span><span class="n-nb">就不去问</span></h2>
+      <p>来源图谱原来有一列“上游”：每张来源表是哪个加工任务产出的。为了填这一列，页面要给每张表各发一组请求，表越多，请求越多。</p>
+      <p>我做了两个决定。</p>
+      <p><strong>第一，去掉“上游”这一列。</strong>想看的人点开指标详情就能看到，图谱上不再为每张表都去查一遍。</p>
+      <p><strong>第二，“指标属于哪个本体对象”换一种算法。</strong>原来靠的是那个慢的关联接口。其实对象类型上登记了它对应哪张表，指标读的是哪张表也是已知的，两边按表名一对就出来了。对象类型接口大约 0.1 秒。只有对不上，或者一张表对应多个对象时，才退回去等慢接口的结果。</p>
+<pre><code><i>// 指标读的表 = 对象类型登记的表</i>
+const hits =
+  objectsByTable.get(tableOf(metric))
+  ?? [];
+
+<i>// 唯一命中，直接用</i>
+if (hits.length === 1) return hits;
+
+<i>// 对不上或有歧义，再等慢接口</i>
+return fromSlowBindings(metric);</code></pre>
+      <p>这顺带解决了改动一留下的那次跳动：慢接口还没回来时，图谱先按“表属于这个项目的对象”收窄，项目外的表不会先出现再消失。</p>
+      <p class="n-key">砍掉一个功能，有时比优化它更对。能用手里已有的快数据算出来的，就不要再去问慢接口。</p>
+
+      <h2 id="s05">没解决的</h2>
+      <p>那个接口还是要 8 到 14 秒。前端做的只是不让用户等它，问题本身没有动。它为什么慢，我还没查清，下一步要和后端一起看。</p>
+      <p>另外，列表视图里“先全量、后收窄”的那次跳动还在。按图谱视图的办法，可以一并消掉。</p>
+
+      <h2 id="s06">我记下的三条</h2>
+      <ol>
+        <li>先分清必须等的和可以晚到的，整页只等前一种。</li>
+        <li>加缓存之前先回答三个问题：谁会看到旧数据，最多旧多久，怎么手动刷新。</li>
+        <li>每次提速配一个测试，把“变快了”写成一条会失败的断言。</li>
+      </ol>
+      <p class="n-date"><time datetime="2026-11">写于 2026 年 11 月</time><br>文中代码是简化后的示意。</p>
+    </article>
+
+    <nav class="n-pager" aria-label="更多笔记">
+      <a class="n-pager__prev" href="/notes/new-version-prompt.html"><small>上一篇</small><span>“有新版本，请刷新”，点了为什么还在弹</span></a>
+      <a class="n-pager__next" href="/notes/text-size-jump.html"><small>下一篇</small><span>点进网页，字自己变大了</span></a>
+    </nav>
+
+    <footer>
+      <div class="n-foot">
+        <span class="n-sign"><b>刘梁</b><span>企业 AI 落地工程师（FDE）</span></span>
+      </div>
+      <div class="site-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026014643号-2</a></div>
+    </footer>
+  </main>
+  <script src="/assets/js/back.js?v=20261217-1"></script>
+  <script src="/assets/js/note.js?v=20261218-all1"></script>
+</body>
+</html>

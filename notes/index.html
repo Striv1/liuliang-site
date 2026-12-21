@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>笔记 · 刘梁</title>
+  <meta name="description" content="做项目时遇到的问题、当时的判断和改法。一篇只讲一件事。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="刘梁">
+  <meta property="og:title" content="笔记 · 刘梁">
+  <meta property="og:description" content="做项目时遇到的问题、当时的判断和改法。一篇只讲一件事。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://liuliang.xin/notes/">
+  <meta property="og:image" content="https://liuliang.xin/assets/images/notes/og-index.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liuliang.xin/assets/images/notes/og-index.jpg">
+  <meta name="twitter:site" content="@decisicon">
+  <link rel="canonical" href="https://liuliang.xin/notes/">
+  <link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/">
+  <link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/">
+  <link rel="alternate" hreflang="x-default" href="https://liuliang.xin/notes/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <script src="/assets/js/theme-init.js?v=20261217-auto1"></script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261218-all1">
+  <link rel="stylesheet" href="/assets/css/note.css?v=20261218-all1">
+</head>
+<body class="demo-page note-page n-plain">
+  <main class="note">
+    <div class="n-top">
+      <div class="n-brand"><a class="n-back" href="/" data-back><i class="back-arrow" aria-hidden="true">←</i>返回</a><a class="n-brand__home" href="/" data-back aria-label="回到刘梁的首页"><img src="/assets/images/brand/avatar.webp?v=1" alt="" width="28" height="28"><b>刘梁</b></a></div>
+      <div class="n-tools">
+        <a class="n-lang" href="/notes/en/" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+        <button class="n-theme" type="button" aria-label="切换为深色">
+          <svg class="n-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1z"/></svg>
+          <svg class="n-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M4.8 15.2l1.3-1.3M13.9 6.1l1.3-1.3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <header class="n-head">
+      <div class="n-title">
+        <h1>笔记</h1>
+        <button class="n-theme n-sort" type="button" aria-label="排序：最新在前，点击切换" title="最新在前" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h7M3.5 10h5M3.5 14.5h3"/><path class="n-sort__arrow" d="M14 4.5v11M11.2 12.7l2.8 2.8 2.8-2.8"/></svg>
+        </button>
+      </div>
+      <p class="n-lead">做项目时遇到的问题、当时的判断和改法。<br class="n-y">一篇只讲一件事。</p>
+    </header>
+
+    <!-- 新增一篇：在列表最上面加一行 li（新在上、旧在下） -->
+    <ul class="n-rows n-list">
+      <li><a class="n-row" href="/notes/slides-comfort.html"><strong><span class="n-nb"><span class="n-x">一份 </span>20 页的演示材料，</span><span class="n-nb">怎么改到看着舒服</span></strong><span class="n-row__tag"><time datetime="2026-12">2026.12</time></span></a></li>
+      <li><a class="n-row" href="/notes/deploy-permissions.html"><strong>发布之后网站打不开了<span class="n-x">：文件权限跟着压缩包上了服务器</span></strong><span class="n-row__tag"><time datetime="2026-12">2026.12</time></span></a></li>
+      <li><a class="n-row" href="/notes/video-first-play.html"><strong><span class="n-nb">3 Mbps 的服务器，</span><span class="n-nb">怎么让视频点开就播</span></strong><span class="n-row__tag"><time datetime="2026-12">2026.12</time></span></a></li>
+      <li><a class="n-row" href="/notes/text-size-jump.html"><strong><span class="n-nb">点进网页，</span><span class="n-nb">字自己变大了</span></strong><span class="n-row__tag"><time datetime="2026-12">2026.12</time></span></a></li>
+      <li><a class="n-row" href="/notes/metric-catalog.html"><strong>不让一个慢接口拖住整页<span class="n-x">：指标目录提速的三处改动</span></strong><span class="n-row__tag"><time datetime="2026-11">2026.11</time></span></a></li>
+      <li><a class="n-row" href="/notes/new-version-prompt.html"><strong><span class="n-nb">“有新版本，请刷新”，</span><span class="n-nb">点了为什么还在弹</span></strong><span class="n-row__tag"><time datetime="2026-11">2026.11</time></span></a></li>
+      <li><a class="n-row" href="/notes/streaming-table.html"><strong><span class="n-nb">回答里的表格，</span><span class="n-nb">写完整张再给人看</span></strong><span class="n-row__tag"><time datetime="2026-10">2026.10</time></span></a></li>
+    </ul>
+    <a class="n-site" href="https://cases.liuliang.xin/" target="_blank" rel="noopener"><div><small>另一个网站</small><strong>企业 AI 案例库</strong><small>cases.liuliang.xin</small></div><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6.5 5H13v6.5"/></svg></a>
+
+    <footer>
+      <div class="n-foot">
+        <span class="n-sign"><b>刘梁</b><span>企业 AI 落地工程师（FDE）</span></span>
+      </div>
+      <div class="site-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026014643号-2</a></div>
+    </footer>
+  </main>
+  <script src="/assets/js/back.js?v=20261217-1"></script>
+  <script src="/assets/js/note.js?v=20261218-all1"></script>
+</body>
+</html>

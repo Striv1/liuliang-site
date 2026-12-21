@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://liuliang.xin/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/en.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/en.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/en.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/ahs-demo.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/ahs-demo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/ahs-demo-en.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/ahs-demo-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/ahs-demo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/ahs-demo-en.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/slides-comfort.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/slides-comfort.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/slides-comfort.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/en/slides-comfort.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/slides-comfort.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/slides-comfort.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/deploy-permissions.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/deploy-permissions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/deploy-permissions.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/en/deploy-permissions.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/deploy-permissions.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/deploy-permissions.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/video-first-play.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/video-first-play.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/video-first-play.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/en/video-first-play.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/video-first-play.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/video-first-play.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/text-size-jump.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/text-size-jump.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/text-size-jump.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/en/text-size-jump.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/text-size-jump.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/text-size-jump.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/metric-catalog.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/metric-catalog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/metric-catalog.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/en/metric-catalog.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/metric-catalog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/metric-catalog.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/new-version-prompt.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/new-version-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/new-version-prompt.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/en/new-version-prompt.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/new-version-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/new-version-prompt.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/streaming-table.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/streaming-table.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/streaming-table.html"/>
+  </url>
+  <url>
+    <loc>https://liuliang.xin/notes/en/streaming-table.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/streaming-table.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/streaming-table.html"/>
+  </url>
+</urlset>

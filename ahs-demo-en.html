@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why does AI get it wrong? · Liu Liang</title>
+  <meta name="description" content="The same 100 résumés, the same question; the right answer is 18 people. The usual approach answered 40 and took 14 minutes. A different approach got it right in 22 seconds. See the result in 90 seconds, or watch the full 10-minute demo.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Liu Liang">
+  <meta property="og:title" content="Why does AI get it wrong?">
+  <meta property="og:description" content="The same 100 résumés, the same question; the right answer is 18 people. The usual approach answered 40 and took 14 minutes. A different approach got it right in 22 seconds. See the result in 90 seconds, or watch the full 10-minute demo.">
+  <meta property="og:url" content="https://liuliang.xin/ahs-demo-en.html">
+  <meta property="og:image" content="https://liuliang.xin/assets/images/brand/og-demo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liuliang.xin/assets/images/brand/og-demo.jpg">
+  <meta name="twitter:site" content="@decisicon">
+  <link rel="canonical" href="https://liuliang.xin/ahs-demo-en.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/ahs-demo.html">
+  <link rel="alternate" hreflang="en" href="https://liuliang.xin/ahs-demo-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://liuliang.xin/ahs-demo.html">
+  <script src="/assets/js/theme-init.js?v=20261217-auto1"></script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1">
+  <link rel="stylesheet" href="/assets/css/note.css?v=1">
+</head>
+<body class="demo-page note-page n-plain">
+  <main class="note n-demo">
+    <div class="n-top">
+      <div class="n-brand"><a class="n-back" href="/en.html" data-back><i class="back-arrow" aria-hidden="true">←</i>Back</a><a class="n-brand__home" href="/en.html" data-back aria-label="Back to Liu Liang’s home page"><img src="/assets/images/brand/avatar.webp?v=1" alt="" width="28" height="28"><b>liu liang</b></a></div>
+      <div class="n-tools">
+        <a class="n-lang" href="/ahs-demo.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中</a>
+        <button class="n-theme" type="button" aria-label="Switch to dark mode">
+          <svg class="n-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1z"/></svg>
+          <svg class="n-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M4.8 15.2l1.3-1.3M13.9 6.1l1.3-1.3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <header class="n-head">
+      <h1>Why does AI get it wrong?</h1>
+      <p class="n-lead">Hook a knowledge base up to AI, ask a business question, and you get an answer in seconds that looks convincing. It is not always right. I ran a test with 100 résumés: for the same question, <strong>the right answer was 18 people, and the usual approach said 40</strong>.</p>
+    </header>
+
+    <article class="n-body">
+      <figure class="n-video">
+        <div class="n-stage">
+          <div class="n-cover">
+            <canvas aria-hidden="true"></canvas>
+            <div class="n-cover__in">
+              <p class="n-cover__title">7 questions, all right with the ontology</p>
+              <table class="n-cover__table"><thead><tr><th scope="col">Question</th><th scope="col">Right answer</th><th scope="col">RAG</th><th scope="col">Ontology</th></tr></thead><tbody><tr><th scope="row">Q1</th><td>18</td><td class="is-bad">40</td><td class="is-ok">18</td></tr><tr><th scope="row">Q2</th><td>58</td><td class="is-bad">64</td><td class="is-ok">58</td></tr><tr><th scope="row">Q3</th><td>12</td><td class="is-bad">13</td><td class="is-ok">12</td></tr><tr><th scope="row">Q4–7</th><td>46 / 12 / 10 / 10</td><td class="is-ok">match</td><td class="is-ok">match</td></tr></tbody></table>
+              <p class="n-cover__foot">Time on Q1: RAG 14 min 15 s, ontology 22 s</p>
+              <dl class="n-cover__mini"><div><dt>Right answer</dt><dd class="">18</dd></div><div><dt>RAG</dt><dd class="is-bad">40</dd></div><div><dt>Ontology</dt><dd class="is-ok">18</dd></div></dl>
+            </div>
+            <button class="n-cover__play" type="button" aria-label="Play the highlights, 1 min 26 s"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.8 6z"/></svg>Play · 1:26</button>
+          </div>
+          <video class="demo__player" data-origin-hls="assets/videos/ahs-highlight-hls-20261210/master-v3.m3u8" data-origin-mp4="assets/videos/ahs-highlight-20261210.mp4" data-video="hl" width="2400" height="1508" controls preload="none"
+          aria-label="Highlights: AHS and Feishu résumé screening comparison, 1 min 26 s" poster="assets/images/projects/screenshots/ahs-highlight-poster.webp?v=1">
+          <source src="https://video.liuliang.xin/assets/videos/ahs-highlight-hls-20261210/master-v5.m3u8" type="application/vnd.apple.mpegurl">
+          <source src="https://video.liuliang.xin/assets/videos/ahs-highlight-20261210.mp4" type="video/mp4">
+          <a href="assets/videos/ahs-highlight-20261210.mp4">Open the MP4 video</a>
+          </video>
+        </div>
+        <figcaption>Highlights · 1 min 26 s · in Chinese</figcaption>
+      </figure>
+      <h2 id="s01">How the test worked</h2>
+      <p>100 synthetic résumés, 7 questions, each with an answer key. On one side, the Feishu Agent, using the usual RAG approach; on the other, AHS, using an ontology. Both use the same model.</p>
+      <p>Question 1: who personally used Python, was tech lead on a healthcare project, and stayed at least six months?</p>
+
+      <h2 id="s02">The result</h2>
+      <p>On question 1, RAG answered 40 people in 14 min 15 s; the ontology answered 18 in 22 s.</p>
+      <p>Across 7 questions, the ontology got all of them right; RAG missed 3.</p>
+
+      <h2 id="s03">Why it gets it wrong</h2>
+      <p>RAG works like this: AI searches the documents, finds passages that look relevant, and pieces an answer together.</p>
+      <p>The trouble is “looks relevant”. With several conditions, people who do not fit easily get counted in.</p>
+      <p>An ontology works differently: first sort out the people, projects, roles and dates in the résumés, then check each condition one by one. Every name traces back to the résumé itself.</p>
+      <p class="n-key">An answer that looks right is not the same as a right answer.</p>
+
+      <h2 id="s04">Full demo</h2>
+      <p>The full 10-minute session, from setting the questions to checking each answer.</p>
+      <figure class="n-video">
+        <video class="demo__player" data-origin-hls="assets/videos/ahs-hls-20261113/master-v3.m3u8" data-origin-mp4="assets/videos/ahs-feishu-demo-compatible.mp4" data-video="full" width="2400" height="1508" controls preload="none"
+          aria-label="Full demo: AHS and Feishu résumé screening comparison, 10 min 17 s" poster="assets/images/projects/screenshots/ahs-feishu-demo.webp?v=1">
+          <source src="https://video.liuliang.xin/assets/videos/ahs-hls-20261113/master-v5.m3u8" type="application/vnd.apple.mpegurl">
+          <source src="https://video.liuliang.xin/assets/videos/ahs-feishu-demo-compatible.mp4" type="video/mp4">
+          <a href="assets/videos/ahs-feishu-demo-compatible.mp4">Open the MP4 video</a>
+          </video>
+        <figcaption>Full demo · 10 min 17 s · in Chinese</figcaption>
+      </figure>
+    </article>
+
+    <footer>
+      <div class="n-foot">
+        <span class="n-sign"><b>liu liang</b><span>Forward Deployed Engineer</span></span>
+      </div>
+      <div class="site-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">晋ICP备2026014643号-2</a></div>
+    </footer>
+  </main>
+  <script src="/assets/js/back.js?v=1"></script>
+  <script src="/assets/js/note.js?v=1"></script>
+  <script src="/assets/js/demo-player.js?v=1"></script>
+  <script src="/assets/js/star-cover.js?v=1"></script>
+</body>
+</html>

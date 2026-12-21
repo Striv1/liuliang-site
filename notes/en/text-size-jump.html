@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I opened the page and the text grew by itself · Liu Liang</title>
+  <meta name="description" content="Open the site from WeChat and all the text suddenly grows a size. It can’t be reproduced on a computer. Mobile browsers and WeChat enlarge the text again after the page is displayed.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Liu Liang">
+  <meta property="og:title" content="I opened the page and the text grew by itself">
+  <meta property="og:description" content="Open the site from WeChat and all the text suddenly grows a size. It can’t be reproduced on a computer. Mobile browsers and WeChat enlarge the text again after the page is displayed.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://liuliang.xin/notes/en/text-size-jump.html">
+  <meta property="og:image" content="https://liuliang.xin/assets/images/notes/og-en-text-size-jump.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liuliang.xin/assets/images/notes/og-en-text-size-jump.jpg">
+  <meta name="twitter:site" content="@decisicon">
+  <link rel="canonical" href="https://liuliang.xin/notes/en/text-size-jump.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/text-size-jump.html">
+  <link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/text-size-jump.html">
+  <link rel="alternate" hreflang="x-default" href="https://liuliang.xin/notes/text-size-jump.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <script src="/assets/js/theme-init.js?v=20261217-auto1"></script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261218-all1">
+  <link rel="stylesheet" href="/assets/css/note.css?v=20261218-all1">
+</head>
+<body class="demo-page note-page n-plain">
+  <main class="note">
+    <div class="n-top">
+      <div class="n-brand"><a class="n-back" href="/notes/en/" data-back><i class="back-arrow" aria-hidden="true">←</i>Notes</a><a class="n-brand__home" href="/en.html" data-back aria-label="Back to Liu Liang’s home page"><img src="/assets/images/brand/avatar.webp?v=1" alt="" width="28" height="28"><b>liu liang</b></a></div>
+      <div class="n-tools">
+        <a class="n-lang" href="/notes/text-size-jump.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中</a>
+        <button class="n-theme" type="button" aria-label="Switch to dark mode">
+          <svg class="n-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1z"/></svg>
+          <svg class="n-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M4.8 15.2l1.3-1.3M13.9 6.1l1.3-1.3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <header class="n-head">
+      <h1>I opened the page and the text grew by itself</h1>
+      <p class="n-lead">I opened my own site from inside WeChat. The page appeared, then all the text suddenly grew a size and the whole layout jumped. On a computer, no amount of refreshing showed it. The reason: after the page is displayed, mobile browsers and WeChat <strong>enlarge the text again on their own</strong>.</p>
+    </header>
+
+    <article class="n-body">
+      <h2 id="s01">Why it doesn’t show on a computer</h2>
+      <p>I loaded the page in the desktop browser’s mobile mode and recorded the heading’s font size frame by frame. It was the same number from start to finish.</p>
+      <p>So the problem wasn’t the order styles loaded in, and it wasn’t a script. The browser on the phone was doing something by itself that desktop emulation doesn’t do.</p>
+      <p class="n-key">Mobile mode on a computer emulates the screen size. It doesn’t emulate what a mobile browser does on its own.</p>
+
+      <h2 id="s02">What was enlarging the text</h2>
+      <ul>
+        <li><strong>Automatic text enlargement in mobile browsers.</strong> If the browser decides the text is too small to read, it enlarges it after layout. Safari on iPhone and many Android browsers do this.</li>
+        <li><strong>The font size setting in WeChat.</strong> If someone has turned up the font size in WeChat, WeChat applies that setting to the web page after it loads.</li>
+      </ul>
+
+      <h2 id="s03">The fix</h2>
+      <p>The first part is a style rule:</p>
+<pre><code>html, body {
+  -webkit-text-size-adjust:
+    100% !important;
+  text-size-adjust:
+    100% !important;
+}</code></pre>
+      <p>The <code>!important</code> has to stay. WeChat on iPhone enlarges text by writing styles directly onto the page, and the rule can’t override that without it.</p>
+      <p>The second part is for WeChat on Android, which works differently and is out of reach of CSS. You have to set the size back to standard through WeChat’s own interface:</p>
+<pre><code>function pin() {
+  WeixinJSBridge.invoke(
+    'setFontSizeCallback',
+    { fontSize: 0 },
+  );
+}
+
+if (window.WeixinJSBridge) pin();
+else document.addEventListener(
+  'WeixinJSBridgeReady', pin);</code></pre>
+      <p>If the user changes the font size again from WeChat’s menu, it fires an event. Listen for that and set the size back once more.</p>
+
+      <h2 id="s04">The trade-off</h2>
+      <p>The page no longer follows the font size set in WeChat. People who deliberately chose larger text see the standard size here, and have to pinch to zoom if they need to.</p>
+      <p>A business-card page like mine has a tight layout that falls apart one size up, so I accept that cost. Whether to lock the size on a long reading page deserves separate thought.</p>
+
+      <h2 id="s05">How to verify it</h2>
+      <p>Since it can’t be reproduced on a computer, I checked in two steps. First, simulate WeChat’s interface on the computer and confirm that the code really gets called. Then take a real phone, turn up the font size in WeChat, open the page, and see whether it still jumps. The real phone can’t be skipped.</p>
+
+      <h2 id="s06">Three things I wrote down</h2>
+      <ol>
+        <li>If a mobile problem doesn’t show on a computer, that doesn’t mean it isn’t there.</li>
+        <li>First prove your own code isn’t changing the font size, then find out what is.</li>
+        <li>Locking the font size trades accessibility for a stable layout. Know what you’re giving up.</li>
+      </ol>
+      <p class="n-date"><time datetime="2026-12">Written in December 2026</time><br>Code shown here is simplified for illustration.</p>
+    </article>
+
+    <nav class="n-pager" aria-label="More notes">
+      <a class="n-pager__prev" href="/notes/en/metric-catalog.html"><small>Previous</small><span>One slow API shouldn’t hold up the page: three fixes</span></a>
+      <a class="n-pager__next" href="/notes/en/video-first-play.html"><small>Next</small><span>Making video play on tap from a 3 Mbps server</span></a>
+    </nav>
+
+
+    <footer>
+      <div class="n-foot">
+        <span class="n-sign"><b>liu liang</b><span>Forward Deployed Engineer</span></span>
+      </div>
+      <div class="site-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">晋ICP备2026014643号-2</a></div>
+    </footer>
+  </main>
+  <script src="/assets/js/back.js?v=20261217-1"></script>
+  <script src="/assets/js/note.js?v=20261218-all1"></script>
+</body>
+</html>

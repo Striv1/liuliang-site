@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /mail-log
+Disallow: /stats/
+
+Sitemap: https://liuliang.xin/sitemap.xml

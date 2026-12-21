@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>“A new version is available”: why it kept coming back after a refresh · Liu Liang</title>
+  <meta name="description" content="The check for a new version skipped the cache; the refresh didn’t. The two steps weren’t looking at the same page, so the message never went away.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Liu Liang">
+  <meta property="og:title" content="“A new version is available”: why it kept coming back after a refresh">
+  <meta property="og:description" content="The check for a new version skipped the cache; the refresh didn’t. The two steps weren’t looking at the same page, so the message never went away.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://liuliang.xin/notes/en/new-version-prompt.html">
+  <meta property="og:image" content="https://liuliang.xin/assets/images/notes/og-en-new-version-prompt.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://liuliang.xin/assets/images/notes/og-en-new-version-prompt.jpg">
+  <meta name="twitter:site" content="@decisicon">
+  <link rel="canonical" href="https://liuliang.xin/notes/en/new-version-prompt.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://liuliang.xin/notes/new-version-prompt.html">
+  <link rel="alternate" hreflang="en" href="https://liuliang.xin/notes/en/new-version-prompt.html">
+  <link rel="alternate" hreflang="x-default" href="https://liuliang.xin/notes/new-version-prompt.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/images/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
+  <script src="/assets/js/theme-init.js?v=20261217-auto1"></script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261218-all1">
+  <link rel="stylesheet" href="/assets/css/note.css?v=20261218-all1">
+</head>
+<body class="demo-page note-page n-plain">
+  <main class="note">
+    <div class="n-top">
+      <div class="n-brand"><a class="n-back" href="/notes/en/" data-back><i class="back-arrow" aria-hidden="true">←</i>Notes</a><a class="n-brand__home" href="/en.html" data-back aria-label="Back to Liu Liang’s home page"><img src="/assets/images/brand/avatar.webp?v=1" alt="" width="28" height="28"><b>liu liang</b></a></div>
+      <div class="n-tools">
+        <a class="n-lang" href="/notes/new-version-prompt.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中</a>
+        <button class="n-theme" type="button" aria-label="Switch to dark mode">
+          <svg class="n-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5a6.8 6.8 0 1 0 8.1 8.1z"/></svg>
+          <svg class="n-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8l1.3 1.3M13.9 13.9l1.3 1.3M4.8 15.2l1.3-1.3M13.9 6.1l1.3-1.3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <header class="n-head">
+      <h1>“A new version is available”: why it kept coming back after a refresh</h1>
+      <p class="n-lead">After we release a new version of the console, anyone with the page already open sees a message, “A new version is available”, next to a “Refresh page” button. Someone in a client environment reported: <strong>I click refresh and the message comes back. I click again, and it comes back again.</strong></p>
+    </header>
+
+    <article class="n-body">
+      <h2 id="s01">Where the message comes from</h2>
+      <p>A tab that is already open keeps running the scripts from the moment it was opened. So every 3 minutes, and whenever you return to the tab, the page fetches the entry page and checks whether the filename of its entry script has changed. Every build puts a new fingerprint in the filename, so a change means a new version is out.</p>
+<pre><code>const res = await fetch('index.html', {
+  cache: 'no-store',   <i>// skip the cache</i>
+});
+const page = parse(await res.text());
+if (entryScriptOf(page) !== current)
+  onUpdate();          <i>// show the message</i></code></pre>
+      <p>It only shows a message and never refreshes by itself, because the user may be in the middle of editing. The message says “Save your edits, then refresh”.</p>
+
+      <h2 id="s02">Why it came back after refreshing</h2>
+      <p>The button used to do an ordinary refresh. In an ordinary refresh, the browser sends the old page’s identifier to the server and asks: has this changed? In that environment, the server answered “no”. So the browser kept using the old page from its cache.</p>
+      <p>The old page loaded the old script, the old script checked again and found a new version, and the message came back.</p>
+      <figure class="n-fig n-flow" role="img" aria-label="The check skips the cache and sees the new page; the refresh uses the cache and gets the old one, so the message keeps returning">
+        <div class="n-flow__in">
+        <div class="n-flow__row is-text"><span class="n-flow__l"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M29,27.5859l-7.5521-7.5521a11.0177,11.0177,0,1,0-1.4141,1.4141L27.5859,29ZM4,13a9,9,0,1,1,9,9A9.01,9.01,0,0,1,4,13Z"/></svg>Check</span><div><b>Any new version?</b><small>skips the cache</small></div><div><b>Gets the new page</b><small>sees a change</small></div><div><b>Shows the message</b><small>please refresh</small></div></div>
+        <div class="n-flow__row is-text"><span class="n-flow__l"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12,10H6.78A11,11,0,0,1,27,16h2A13,13,0,0,0,6,7.68V4H4v8h8Z"/><path d="M20,22h5.22A11,11,0,0,1,5,16H3a13,13,0,0,0,23,8.32V28h2V20H20Z"/></svg>Refresh</span><div><b>Click refresh</b><small>uses the cache</small></div><div><b>Gets the old page</b><small>old script again</small></div><div><b>Checks again</b><small>message returns</small></div></div>
+        </div>
+      </figure>
+      <p class="n-key">The check skipped the cache, so it saw the new version. The refresh didn’t, so it got the old one. The two steps weren’t looking at the same thing.</p>
+
+      <h2 id="s03">The fix</h2>
+      <p>Before refreshing, force a fresh fetch of the entry page so the browser’s cached copy is replaced with the new one. Then refresh.</p>
+<pre><code>async function reloadFresh() {
+  const urls = [
+    location.href, 'index.html',
+  ];
+  try {
+    await Promise.all(urls.map((url) =&gt;
+      fetch(url, { cache: 'reload' })
+        .catch(() =&gt; undefined)));
+  } finally {
+    location.reload();
+  }
+}</code></pre>
+      <ul>
+        <li><code>cache: 'reload'</code> means: ignore the cache, go straight to the server, and update the cache with what comes back.</li>
+        <li>It fetches both the current address and the entry page, because the user could be on any path.</li>
+        <li>If the fetch fails, it refreshes anyway. A button must not do nothing when clicked.</li>
+      </ul>
+
+      <h2 id="s04">Not solved</h2>
+      <p>I never got to the bottom of why the server said “not changed” about a page that had changed. The front-end fix just means we no longer depend on how that layer behaves.</p>
+
+      <h2 id="s05">Two things I wrote down</h2>
+      <ol>
+        <li>The entry page must not be cached for long. Fingerprinted scripts and styles can be.</li>
+        <li>“Is there a new version?” and “switch to the new version” must fetch the same way. Otherwise you can see it but never get it.</li>
+      </ol>
+      <p class="n-date"><time datetime="2026-11">Written in November 2026</time><br>Code shown here is simplified for illustration.</p>
+    </article>
+
+    <nav class="n-pager" aria-label="More notes">
+      <a class="n-pager__prev" href="/notes/en/streaming-table.html"><small>Previous</small><span>Tables in streamed answers: show them only when they’re whole</span></a>
+      <a class="n-pager__next" href="/notes/en/metric-catalog.html"><small>Next</small><span>One slow API shouldn’t hold up the page: three fixes</span></a>
+    </nav>
+
+
+    <footer>
+      <div class="n-foot">
+        <span class="n-sign"><b>liu liang</b><span>Forward Deployed Engineer</span></span>
+      </div>
+      <div class="site-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" lang="zh-CN">晋ICP备2026014643号-2</a></div>
+    </footer>
+  </main>
+  <script src="/assets/js/back.js?v=20261217-1"></script>
+  <script src="/assets/js/note.js?v=20261218-all1"></script>
+</body>
+</html>
